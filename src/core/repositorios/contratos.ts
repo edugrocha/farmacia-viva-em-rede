@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Contratos de Repositório
- * Interfaces abstratas que definem o contrato de acesso a dados.
+ * Contratos de repositório: interfaces abstratas de acesso a dados.
  * Preparado para migração direta para PostgreSQL via drivers SQL.
  */
 

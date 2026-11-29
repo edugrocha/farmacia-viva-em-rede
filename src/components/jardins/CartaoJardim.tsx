@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Cartão de Jardim Medicinal
- * Exibe informações completas do jardim com ações de agendamento.
+ * Cartão de jardim medicinal com informações e ações de agendamento.
  */
 
 import React from 'react';
@@ -9,7 +8,8 @@ import type { JardimMedicinal } from '../../core/modelos/entidades';
 import { Cartao } from '../ui/Cartao';
 import { Cracha } from '../ui/Cracha';
 import { Botao } from '../ui/Botao';
-import { CORES } from '../../core/tema/tokens';
+import { FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export interface CartaoJardimProps {
   jardim: JardimMedicinal;
@@ -25,6 +25,7 @@ export const CartaoJardim: React.FC<CartaoJardimProps> = ({
   podeGerenciarAlertas = false,
 }) => {
   const navegar = useNavigate();
+  const CORES = usarCores();
 
   return (
     <Cartao
@@ -39,7 +40,7 @@ export const CartaoJardim: React.FC<CartaoJardimProps> = ({
         <h3
           style={{
             margin: 0,
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1rem',
             fontWeight: 700,
             color: CORES.primaria,

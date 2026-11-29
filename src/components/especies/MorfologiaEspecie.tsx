@@ -1,11 +1,11 @@
 /**
- * Farmácia Viva em Rede — MorfologiaEspecie
- * Tabela simplificada de características morfológicas para identificação em campo.
+ * Tabela de características morfológicas (hábito, folhas, flores, frutos, raiz, aroma) para identificação em campo.
  */
 
 import React from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';
-import { CORES, FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 interface Props {
   morfologia: EspeciePlanta['morfologia'];
@@ -20,8 +20,11 @@ const CAMPOS: Array<{ chave: keyof EspeciePlanta['morfologia']; label: string }>
   { chave: 'aroma', label: 'Aroma' },
 ];
 
-export const MorfologiaEspecie: React.FC<Props> = ({ morfologia }) => (
-  <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+export const MorfologiaEspecie: React.FC<Props> = ({ morfologia }) => {
+  const CORES = usarCores();
+
+  return (
+    <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
     {CAMPOS.filter(({ chave }) => morfologia[chave]).map(({ chave, label }) => (
       <div
         key={String(chave)}
@@ -59,4 +62,5 @@ export const MorfologiaEspecie: React.FC<Props> = ({ morfologia }) => (
       </div>
     ))}
   </dl>
-);
+  );
+};

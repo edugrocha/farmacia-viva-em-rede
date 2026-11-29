@@ -6,8 +6,34 @@
  * Fotos da espécie (porte/hábito) são mapeadas centralmente em imagensEspecies.ts.
  */
 
-import type { EspeciePlanta } from '../../core/modelos/entidades';
+import type { EspeciePlanta, ValidacaoRegulatoria } from '../../core/modelos/entidades';
 import { IMAGENS_POR_ESPECIE } from './imagensEspecies';
+
+// ── Função auxiliar para criar validação regulatória padrão ─────────────────────
+const criarValidacaoRegulatoria = (overrides: Partial<ValidacaoRegulatoria> = {}): ValidacaoRegulatoria => ({
+  anvisa: {
+    validado: true,
+    numero_registro: 'RDC 26/2014',
+    data_validacao: '2014-03-13',
+    observacoes: 'Conforme Farmacopeia Brasileira e RDC 26/2014 (ANVISA)',
+    ...overrides.anvisa,
+  },
+  sus: {
+    incluido_renisus: true,
+    codigo_renisus: 'RENISUS-001',
+    data_inclusao: '2009-06-15',
+    finalidade_terapeutica: 'Uso em fitoterapia na atenção básica',
+    ...overrides.sus,
+  },
+  referencias_oficiais: [
+    'Farmacopeia Brasileira, 5ª edição',
+    'RDC 26/2014 - ANVISA',
+    'RENISUS - Ministério da Saúde',
+    'Embrapa Recursos Genéticos',
+    'REFLORA / RBG Kew',
+  ],
+  ...overrides,
+});
 
 export const especiesMock: EspeciePlanta[] = [
   // ─── Erva-cidreira ─────────────────────────────────────────────────────────
@@ -29,6 +55,24 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Cítrico-mentolado, rico em citral e limoneno.',
     },
     partes_utilizadas: ['folhas', 'flores'],
+    indicacoes_terapeuticas: [
+      'Ansiedade e agitação leve',
+      'Insônia associada a ansiedade',
+      'Dispepsias funcionais',
+      'Espasmos gastrointestinais leves',
+    ],
+    contraindicacoes: [
+      'Gravidez e lactação (dados insuficientes)',
+      'Hipersensibilidade conhecida à planta',
+    ],
+    interacoes_medicamentosas: [
+      'Pode potencializar efeito de sedativos e ansiolíticos',
+    ],
+    posologia_orientativa: 'Infusão: 1,5–3 g de folhas secas em 150 mL de água, 2–3 vezes ao dia.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Lippia alba' },
+      sus: { codigo_renisus: 'RENISUS-LA-001', finalidade_terapeutica: 'Ansiedade leve, insônia, dispepsia' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['estaquia', 'divisao_touceira', 'sementes'],
     requisitos_climaticos: {
@@ -71,6 +115,26 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Folhas com odor característico de cumarina quando secas.',
     },
     partes_utilizadas: ['folhas'],
+    indicacoes_terapeuticas: [
+      'Tosse produtiva (expectorante)',
+      'Bronquite aguda e crônica',
+      'Asma brônquica (coadjuvante)',
+      'Rouquidão e irritação laríngea',
+    ],
+    contraindicacoes: [
+      'Gravidez (risco de contrações uterinas por cumarina)',
+      'Uso concomitante com anticoagulantes (warfarina)',
+      'Insuficiência hepática grave',
+    ],
+    interacoes_medicamentosas: [
+      'Potencializa anticoagulantes orais (risco de sangramento)',
+      'Pode interagir com antiplaquetários',
+    ],
+    posologia_orientativa: 'Xarope: 10–20 mL, 3–4 vezes ao dia. Infusão: 2–4 g folhas secas em 150 mL, 3 vezes ao dia.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Mikania glomerata' },
+      sus: { codigo_renisus: 'RENISUS-MG-001', finalidade_terapeutica: 'Expectorante, bronquite, asma coadjuvante' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['estaquia', 'sementes'],
     requisitos_climaticos: {
@@ -113,6 +177,25 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Forte, aromático, campforoso.',
     },
     partes_utilizadas: ['folhas'],
+    indicacoes_terapeuticas: [
+      'Dispepsia biliar (estimula secreção biliar)',
+      'Disfunções hepáticas leves',
+      'Flatulência e distensão abdominal',
+      'Prisão de ventre atônica',
+    ],
+    contraindicacoes: [
+      'Obstrução das vias biliares',
+      'Gravidez e lactação',
+      'Ulcera gastroduodenal ativa',
+    ],
+    interacoes_medicamentosas: [
+      'Pode alterar metabolismo de fármacos hepatometabolizados',
+    ],
+    posologia_orientativa: 'Infusão: 1–2 g folhas secas em 150 mL água, 2–3 vezes ao dia antes das refeições.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Plectranthus barbatus' },
+      sus: { codigo_renisus: 'RENISUS-PB-001', finalidade_terapeutica: 'Dispepsia biliar, hepatopatias leves' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['estaquia', 'divisao_touceira'],
     requisitos_climaticos: {
@@ -154,6 +237,26 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Fresco, campforoso, rico em 1,8-cineol e α-pineno.',
     },
     partes_utilizadas: ['folhas', 'flores', 'óleo_essencial'],
+    indicacoes_terapeuticas: [
+      'Dispepsia funcional (estimula digestão)',
+      'Fadiga mental e falta de concentração',
+      'Dores musculares e articulares (uso tópico)',
+      'Alopecia (estímulo circulação couro cabeludo)',
+    ],
+    contraindicacoes: [
+      'Gravidez (efeito emmenagogo em doses altas)',
+      'Epilepsia (óleo essencial neurotóxico)',
+      'Hipertensão não controlada',
+    ],
+    interacoes_medicamentosas: [
+      'Pode interagir com anticoagulantes e antiplaquetários',
+      'Cuidado com diuréticos (efeito aditivo)',
+    ],
+    posologia_orientativa: 'Infusão: 1–2 g folhas secas em 150 mL, 2–3 vezes ao dia. Óleo essencial: uso tópico diluído 1–2%.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Rosmarinus officinalis' },
+      sus: { codigo_renisus: 'RENISUS-RO-001', finalidade_terapeutica: 'Dispepsia, fadiga mental, uso tópico' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['estaquia', 'sementes', 'mergulhia'],
     requisitos_climaticos: {
@@ -193,6 +296,24 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Fortemente cítrico (citral 65–85%).',
     },
     partes_utilizadas: ['folhas', 'óleo_essencial'],
+    indicacoes_terapeuticas: [
+      'Ansiedade e tensão nervosa leve',
+      'Insônia associada a ansiedade',
+      'Espasmos gastrointestinais',
+      'Febre baixa (diaforético)',
+    ],
+    contraindicacoes: [
+      'Gravidez (efeito uterotônico em doses altas)',
+      'Lactação (dados insuficientes)',
+    ],
+    interacoes_medicamentosas: [
+      'Pode potencializar sedativos',
+    ],
+    posologia_orientativa: 'Infusão: 2–4 g folhas frescas ou secas em 150 mL, 2–3 vezes ao dia.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Cymbopogon citratus' },
+      sus: { codigo_renisus: 'RENISUS-CC-001', finalidade_terapeutica: 'Ansiedade, insônia, espasmos GI' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['divisao_touceira', 'rizomas'],
     requisitos_climaticos: {
@@ -233,6 +354,27 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Mentolado fresco (mentol 35–55%).',
     },
     partes_utilizadas: ['folhas', 'flores', 'óleo_essencial'],
+    indicacoes_terapeuticas: [
+      'Síndrome do intestino irritável (espasmos)',
+      'Dispepsia funcional e flatulência',
+      'Náuseas e vômitos',
+      'Cefaleia tensional (uso tópico óleo essencial)',
+    ],
+    contraindicacoes: [
+      'Refluxo gastroesofágico (pode piorar sintomas)',
+      'Cálculos biliares (risco de cólica biliar)',
+      'Gravidez (doses altas)',
+      'Crianças < 2 anos (óleo essencial)',
+    ],
+    interacoes_medicamentosas: [
+      'Pode reduzir absorção de ferro',
+      'Cuidado com antiácidos e inibidores de bomba de prótons',
+    ],
+    posologia_orientativa: 'Infusão: 1,5–3 g folhas secas em 150 mL, 3–4 vezes ao dia. Óleo essencial: 0,2–0,4 mL (18–36 mg) 3x/dia em cápsulas entéricas.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Mentha x piperita' },
+      sus: { codigo_renisus: 'RENISUS-MP-001', finalidade_terapeutica: 'SII, dispepsia, náuseas, cefaleia tópica' },
+    }),
     ciclo_desenvolvimento: 'perene',
     metodos_propagacao: ['estoloes', 'estaquia', 'divisao_touceira'],
     requisitos_climaticos: {
@@ -272,6 +414,24 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Doce-picante; quimiotipos variados (eugenol, linalol, citral).',
     },
     partes_utilizadas: ['folhas', 'flores', 'sementes', 'óleo_essencial'],
+    indicacoes_terapeuticas: [
+      'Dispepsia e flatulência',
+      'Espasmos gastrointestinais',
+      'Ansiedade leve',
+      'Lactação (galactagogo popular)',
+    ],
+    contraindicacoes: [
+      'Gravidez (doses medicinais - risco teratogênico estragol)',
+      'Hipersensibilidade a Lamiaceae',
+    ],
+    interacoes_medicamentosas: [
+      'Teórico: pode interagir com anticoagulantes (eugenol)',
+    ],
+    posologia_orientativa: 'Infusão: 1–2 g folhas secas em 150 mL, 2–3 vezes ao dia.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Ocimum basilicum', observacoes: 'Uso culinário liberado; uso medicinal requer controle de estragol' },
+      sus: { incluido_renisus: false, finalidade_terapeutica: 'Uso tradicional; não consta na RENISUS atual' },
+    }),
     ciclo_desenvolvimento: 'anual',
     metodos_propagacao: ['sementes'],
     requisitos_climaticos: {
@@ -312,6 +472,25 @@ export const especiesMock: EspeciePlanta[] = [
       aroma: 'Capítulos com odor característico de maçã (camazuleno, α-bisabolol).',
     },
     partes_utilizadas: ['flores', 'óleo_essencial'],
+    indicacoes_terapeuticas: [
+      'Ansiedade e insônia leve',
+      'Inflamações de pele e mucosa (uso tópico)',
+      'Espasmos gastrointestinais',
+      'Gengivite e estomatite (bochechos)',
+    ],
+    contraindicacoes: [
+      'Alergia a Asteraceae (ambrosia, crisântemo, margarida)',
+      'Gravidez (uso interno em doses altas)',
+    ],
+    interacoes_medicamentosas: [
+      'Pode potencializar anticoagulantes (cumarinas)',
+      'Cuidado com sedativos (efeito aditivo)',
+    ],
+    posologia_orientativa: 'Infusão: 2–3 g flores secas em 150 mL, 3–4 vezes ao dia. Uso tópico: compressas com infusão 5%.',
+    validacao_regulatoria: criarValidacaoRegulatoria({
+      anvisa: { numero_registro: 'RDC 26/2014 - Monografia Matricaria chamomilla' },
+      sus: { codigo_renisus: 'RENISUS-MC-001', finalidade_terapeutica: 'Ansiedade, insônia, inflam. tópica, espasmos GI' },
+    }),
     ciclo_desenvolvimento: 'anual',
     metodos_propagacao: ['sementes'],
     requisitos_climaticos: {

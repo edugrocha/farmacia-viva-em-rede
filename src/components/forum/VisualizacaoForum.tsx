@@ -1,5 +1,5 @@
 /**
- * Farmácia Viva em Rede - Visualização do Fórum Comunitário
+ * Visualização do fórum comunitário: lista de tópicos, comentários e formulário de novo tópico.
  */
 
 import React, { useState } from 'react';
@@ -7,9 +7,10 @@ import { Cartao } from '../ui/Cartao';
 import { Cracha } from '../ui/Cracha';
 import { Botao } from '../ui/Botao';
 import { ModalCriarTopico } from './ModalCriarTopico';
-import { CORES, RAIO_BORDA } from '../../core/tema/tokens';
+import { RAIO_BORDA, FONTES } from '../../core/tema/tokens';
 import { repositorioForum } from '../../data/repositorios';
 import type { TopicoForum } from '../../core/modelos/entidades';
+import { usarCores } from '../../core/tema/usarCores';
 
 export interface VisualizacaoForumProps {
   topicosIniciais?: TopicoForum[];
@@ -19,6 +20,7 @@ export const VisualizacaoForum: React.FC<VisualizacaoForumProps> = ({ topicosIni
   const [topicos, setTopicos] = useState<TopicoForum[]>(topicosIniciais);
   const [modalAberto, setModalAberto] = useState(false);
   const [carregando, setCarregando] = useState(false);
+  const CORES = usarCores();
 
   const aoCriarTopico = (novoTopico: TopicoForum) => {
     setTopicos((anteriores) => [novoTopico, ...anteriores]);
@@ -78,7 +80,7 @@ export const VisualizacaoForum: React.FC<VisualizacaoForumProps> = ({ topicosIni
                 <h3
                   style={{
                     margin: 0,
-                    fontFamily: "'Montserrat', sans-serif",
+                    fontFamily: FONTES.titulos,
                     fontSize: '1.1rem',
                     color: CORES.primaria,
                     overflowWrap: 'break-word',
@@ -139,6 +141,7 @@ interface FormularioComentarioProps {
 }
 
 const FormularioComentario: React.FC<FormularioComentarioProps> = ({ aoEnviar, carregando }) => {
+  const CORES = usarCores();
   const [conteudo, setConteudo] = useState('');
 
   const aoSubmeter = (evento: React.FormEvent) => {
@@ -161,7 +164,7 @@ const FormularioComentario: React.FC<FormularioComentarioProps> = ({ aoEnviar, c
           padding: '0.6rem 0.75rem',
           borderRadius: RAIO_BORDA,
           border: `1px solid ${CORES.bordaSuave}`,
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: FONTES.corpo,
           fontSize: '0.85rem',
         }}
       />

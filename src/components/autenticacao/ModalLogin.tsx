@@ -8,7 +8,8 @@ import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';
 import { Cartao } from '../ui/Cartao';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { CORES } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 import { useDialogA11y } from '../../core/tema/useDialogA11y';
 
 export interface ModalLoginProps {
@@ -18,6 +19,7 @@ export interface ModalLoginProps {
 
 export const ModalLogin: React.FC<ModalLoginProps> = ({ aberto, aoFechar }) => {
   const { perfisPreConfigurados, autenticarPorPapel } = usarAutenticacao();
+  const CORES = usarCores();
 
   const dialogRef = useDialogA11y<HTMLDivElement>(aoFechar, aberto);
 
@@ -56,7 +58,7 @@ export const ModalLogin: React.FC<ModalLoginProps> = ({ aberto, aoFechar }) => {
               id="titulo-modal-login"
               style={{
                 margin: '0.5rem 0 0',
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 color: CORES.primaria,
               }}
             >
@@ -95,7 +97,7 @@ export const ModalLogin: React.FC<ModalLoginProps> = ({ aberto, aoFechar }) => {
               }}
               style={{
                 padding: '0.75rem',
-                borderRadius: '8px',
+                borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
                 backgroundColor: CORES.superficie,
                 cursor: 'pointer',

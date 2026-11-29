@@ -1,11 +1,12 @@
 /**
- * Farmácia Viva em Rede - Seção Hero com contadores e apresentação institucional
+ * Seção Hero com contadores e apresentação institucional.
  */
 
 import React from 'react';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { CORES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 import { useIsMobile } from '../../core/tema/useMediaQuery';
 
 export interface SecaoHeroProps {
@@ -24,6 +25,7 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
   aoClicarSecundario,
 }) => {
   const isMobile = useIsMobile();
+  const CORES = usarCores();
   const indicadores = [
     { valor: totalJardins, rotulo: 'Jardins Cadastrados', cor: CORES.primaria },
     { valor: totalVisitas, rotulo: 'Visitas Agendadas', cor: CORES.acao },
@@ -41,14 +43,14 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
         background: `linear-gradient(135deg, ${CORES.primaria} 0%, ${CORES.primariaEscura} 100%)`,
         borderRadius: RAIO_BORDA,
         boxShadow: SOMBRAS.media,
-        color: '#FFFFFF',
+        color: CORES.textoSobrePrimaria,
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <Cracha variante="acao">Saúde Comunitária e Plantas Medicinais</Cracha>
         <h1
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontWeight: 700,
             fontSize: isMobile ? '2rem' : 'clamp(2.25rem, 4.5vw, 3.25rem)',
             lineHeight: 1.1,
@@ -93,21 +95,36 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
           >
             <div
               style={{
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 fontSize: '2.25rem',
                 fontWeight: 700,
-                color: indicador.cor,
+                color: CORES.textoSobrePrimaria,
+                lineHeight: 1.1,
               }}
             >
               {indicador.valor}
             </div>
             <div
               style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.45rem',
                 fontSize: '0.85rem',
                 opacity: 0.9,
                 marginTop: '0.35rem',
               }}
             >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: '8px',
+                  height: '8px',
+                  borderRadius: '50%',
+                  backgroundColor: indicador.cor,
+                  flexShrink: 0,
+                }}
+              />
               {indicador.rotulo}
             </div>
           </div>
@@ -122,7 +139,7 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
           variante="contorno"
           tamanho="grande"
           onClick={aoClicarSecundario}
-          style={{ borderColor: '#FFFFFF', color: '#FFFFFF' }}
+          style={{ borderColor: CORES.textoSobrePrimaria, color: CORES.textoSobrePrimaria }}
         >
           Participar do Fórum
         </Botao>

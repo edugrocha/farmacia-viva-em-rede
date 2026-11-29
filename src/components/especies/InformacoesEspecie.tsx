@@ -1,26 +1,28 @@
 /**
- * Farmácia Viva em Rede — InformacoesEspecie (container)
- * Composição mobile-first de todos os sub-painéis de uma espécie vegetal.
- * Layout: coluna única em mobile, grid 2 colunas em ≥ 768px.
+ * Container de informações de uma espécie. Mobile-first: coluna única, grid 2 colunas ≥ 768px.
+ * Abas: Botânica, Cultivo e Fitoterapia.
  */
 
 import React, { useState } from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';
-import { CORES, FONTES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
 import { Cartao } from '../ui/Cartao';
 import { CarrosselFotosEspecie } from './CarrosselFotosEspecie';
 import { NomenclaturaEspecie } from './NomenclaturaEspecie';
 import { MorfologiaEspecie } from './MorfologiaEspecie';
 import { AgronomiaEspecie } from './AgronomiaEspecie';
+import { FitoterapiaEspecie } from './FitoterapiaEspecie';
+import { usarCores } from '../../core/tema/usarCores';
 
-type Aba = 'morfologia' | 'agronomia';
+type Aba = 'botanica' | 'cultivo' | 'fitoterapia';
 
 interface Props {
   especie: EspeciePlanta;
 }
 
 export const InformacoesEspecie: React.FC<Props> = ({ especie }) => {
-  const [aba, setAba] = useState<Aba>('morfologia');
+  const [aba, setAba] = useState<Aba>('botanica');
+  const CORES = usarCores();
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -29,7 +31,6 @@ export const InformacoesEspecie: React.FC<Props> = ({ especie }) => {
         <NomenclaturaEspecie especie={especie} />
       </Cartao>
 
-      {/* Fotos da espécie (carrossel mobile / grid desktop) */}
       {especie.fotos.length > 0 && (
         <Cartao>
           <SectionTitle>Fotos da Espécie</SectionTitle>
@@ -37,55 +38,69 @@ export const InformacoesEspecie: React.FC<Props> = ({ especie }) => {
         </Cartao>
       )}
 
-      {/* Tabs: Morfologia | Agronomia */}
       <Cartao style={{ padding: 0, overflow: 'hidden' }}>
-        {/* Tab bar */}
         <div
           role="tablist"
           aria-label="Informações da espécie"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             borderBottom: `1px solid ${CORES.bordaSuave}`,
           }}
         >
           <TabBtn
-            id="tab-morfologia"
-            panelId="panel-morfologia"
-            ativo={aba === 'morfologia'}
-            onClick={() => setAba('morfologia')}
+            id="tab-botanica"
+            panelId="panel-botanica"
+            ativo={aba === 'botanica'}
+            onClick={() => setAba('botanica')}
           >
-            Morfologia
+            Informações Botânicas
           </TabBtn>
           <TabBtn
-            id="tab-agronomia"
-            panelId="panel-agronomia"
-            ativo={aba === 'agronomia'}
-            onClick={() => setAba('agronomia')}
+            id="tab-cultivo"
+            panelId="panel-cultivo"
+            ativo={aba === 'cultivo'}
+            onClick={() => setAba('cultivo')}
           >
-            Agronomia
+            Informações de Cultivo
+          </TabBtn>
+          <TabBtn
+            id="tab-fitoterapia"
+            panelId="panel-fitoterapia"
+            ativo={aba === 'fitoterapia'}
+            onClick={() => setAba('fitoterapia')}
+          >
+            Informações Fitoterápicas
           </TabBtn>
         </div>
 
-        {/* Painéis */}
         <div style={{ padding: '1rem' }}>
           <div
-            id="panel-morfologia"
+            id="panel-botanica"
             role="tabpanel"
-            aria-labelledby="tab-morfologia"
-            hidden={aba !== 'morfologia'}
+            aria-labelledby="tab-botanica"
+            hidden={aba !== 'botanica'}
           >
             <SectionTitle>Características Morfológicas</SectionTitle>
             <MorfologiaEspecie morfologia={especie.morfologia} />
           </div>
 
           <div
-            id="panel-agronomia"
+            id="panel-cultivo"
             role="tabpanel"
-            aria-labelledby="tab-agronomia"
-            hidden={aba !== 'agronomia'}
+            aria-labelledby="tab-cultivo"
+            hidden={aba !== 'cultivo'}
           >
             <AgronomiaEspecie especie={especie} />
+          </div>
+
+          <div
+            id="panel-fitoterapia"
+            role="tabpanel"
+            aria-labelledby="tab-fitoterapia"
+            hidden={aba !== 'fitoterapia'}
+          >
+            <FitoterapiaEspecie especie={especie} />
           </div>
         </div>
       </Cartao>
@@ -93,8 +108,9 @@ export const InformacoesEspecie: React.FC<Props> = ({ especie }) => {
   );
 };
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const CORES = usarCores();
+  return (
   <h3
     style={{
       fontFamily: FONTES.titulos,
@@ -108,7 +124,8 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   >
     {children}
   </h3>
-);
+  );
+};
 
 interface TabBtnProps {
   id: string;
@@ -118,7 +135,9 @@ interface TabBtnProps {
   children: React.ReactNode;
 }
 
-const TabBtn: React.FC<TabBtnProps> = ({ id, panelId, ativo, onClick, children }) => (
+const TabBtn: React.FC<TabBtnProps> = ({ id, panelId, ativo, onClick, children }) => {
+  const CORES = usarCores();
+  return (
   <button
     id={id}
     role="tab"
@@ -131,7 +150,7 @@ const TabBtn: React.FC<TabBtnProps> = ({ id, panelId, ativo, onClick, children }
       padding: '0.75rem 0.5rem',
       textAlign: 'center',
       fontFamily: FONTES.corpo,
-      fontSize: '0.85rem',
+      fontSize: '0.8rem',
       fontWeight: ativo ? 700 : 500,
       color: ativo ? CORES.primaria : CORES.textoSuave,
       borderBottom: ativo ? `3px solid ${CORES.primaria}` : '3px solid transparent',
@@ -142,4 +161,5 @@ const TabBtn: React.FC<TabBtnProps> = ({ id, panelId, ativo, onClick, children }
   >
     {children}
   </button>
-);
+  );
+};

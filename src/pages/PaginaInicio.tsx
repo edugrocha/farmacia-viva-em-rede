@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Página Principal (Início)
- * Apresenta indicadores, mapa interativo e formulário de contato.
+ * Página principal: indicadores, mapa interativo e formulário de contato.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -19,11 +18,13 @@ import { Cartao } from '../components/ui/Cartao';
 import { Cracha } from '../components/ui/Cracha';
 import { Botao } from '../components/ui/Botao';
 import { FormularioContatoExtensionista } from '../components/contato/FormularioContatoExtensionista';
-import { CORES } from '../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../core/tema/tokens';
+import { usarCores } from '../core/tema/usarCores';
 
 
 export const PaginaInicio: React.FC = () => {
   const navegar = useNavigate();
+  const CORES = usarCores();
 
   const [jardins, setJardins] = useState<JardimMedicinal[]>([]);
   const [visitas, setVisitas] = useState<VisitaAgendada[]>([]);
@@ -53,6 +54,22 @@ export const PaginaInicio: React.FC = () => {
   }, []);
 
   const especiesUnicas = new Set(jardins.flatMap((j) => j.plantas_disponiveis)).size;
+  const colheitasAtivas = jardins.filter((j) => j.aviso_colheita_ativo).length;
+
+  const cartoesIndicadores = [
+    {
+      titulo: 'Colheitas Ativas',
+      valor: colheitasAtivas,
+      cor: CORES.acao,
+      corSuave: CORES.acaoSuave,
+    },
+    {
+      titulo: 'Espécies Disponíveis',
+      valor: especiesUnicas,
+      cor: CORES.primaria,
+      corSuave: CORES.primariaSuave,
+    },
+  ];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
@@ -72,27 +89,48 @@ export const PaginaInicio: React.FC = () => {
             gap: '1rem',
           }}
         >
-          <Cartao>
-            <div style={{ textAlign: 'center', padding: '0.5rem' }}>
-              <div style={{ fontSize: '2.25rem', fontWeight: 700, color: CORES.acao }}>
-                {jardins.filter((j) => j.aviso_colheita_ativo).length}
+          {cartoesIndicadores.map((cartao) => (
+            <Cartao key={cartao.titulo}>
+              <div style={{ textAlign: 'center', padding: '0.5rem' }}>
+                <div
+                  style={{
+                    fontSize: '2.25rem',
+                    fontWeight: 700,
+                    color: CORES.textoPrincipal,
+                    fontFamily: FONTES.titulos,
+                    lineHeight: 1.1,
+                  }}
+                >
+                  {cartao.valor}
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.45rem',
+                    fontSize: '0.85rem',
+                    color: CORES.textoSuave,
+                    marginTop: '0.35rem',
+                    fontWeight: 500,
+                    fontFamily: FONTES.corpo,
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '8px',
+                      height: '8px',
+                      borderRadius: '50%',
+                      backgroundColor: cartao.cor,
+                      flexShrink: 0,
+                    }}
+                  />
+                  {cartao.titulo}
+                </div>
               </div>
-              <div style={{ fontSize: '0.85rem', color: CORES.textoSuave, marginTop: '0.25rem' }}>
-                Colheitas Ativas
-              </div>
-            </div>
-          </Cartao>
-
-          <Cartao>
-            <div style={{ textAlign: 'center', padding: '0.5rem' }}>
-              <div style={{ fontSize: '2.25rem', fontWeight: 700, color: CORES.primaria }}>
-                {especiesUnicas}
-              </div>
-              <div style={{ fontSize: '0.85rem', color: CORES.textoSuave, marginTop: '0.25rem' }}>
-                Espécies Disponíveis
-              </div>
-            </div>
-          </Cartao>
+            </Cartao>
+          ))}
         </div>
       </section>
 
@@ -101,7 +139,7 @@ export const PaginaInicio: React.FC = () => {
         <h2
           id="titulo-mapa-inicio"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.5rem',
             fontWeight: 700,
             marginTop: '0.5rem',
@@ -117,7 +155,7 @@ export const PaginaInicio: React.FC = () => {
             role="alert"
             style={{
               padding: '1rem',
-              borderRadius: '8px',
+              borderRadius: RAIO_BORDA,
               backgroundColor: CORES.erroSuave,
               color: CORES.erro,
               display: 'flex',
@@ -149,7 +187,7 @@ export const PaginaInicio: React.FC = () => {
         <h2
           id="titulo-contato"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.5rem',
             fontWeight: 700,
             marginTop: '0.5rem',

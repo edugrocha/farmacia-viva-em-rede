@@ -1,5 +1,5 @@
 /**
- * Farmácia Viva em Rede - Modal de cadastro de jardim medicinal
+ * Modal de cadastro de jardim medicinal.
  */
 
 import React, { useState } from 'react';
@@ -7,10 +7,11 @@ import { Botao } from '../ui/Botao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Cracha } from '../ui/Cracha';
 import { Cartao } from '../ui/Cartao';
-import { CORES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
 import { repositorioJardins } from '../../data/repositorios';
 import type { JardimMedicinal, TipoJardim } from '../../core/modelos/entidades';
 import { useDialogA11y } from '../../core/tema/useDialogA11y';
+import { usarCores } from '../../core/tema/usarCores';
 
 export interface ModalCadastrarJardimProps {
   aberto: boolean;
@@ -34,6 +35,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
   const [avisoColheita, setAvisoColheita] = useState(false);
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const CORES = usarCores();
 
   const dialogRef = useDialogA11y<HTMLDivElement>(aoFechar, aberto);
 
@@ -132,7 +134,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
               id="titulo-modal-cadastro-jardim"
               style={{
                 margin: '0.5rem 0 0',
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 fontSize: '1.15rem',
                 color: CORES.primaria,
               }}
@@ -189,7 +191,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
                 padding: '0.75rem 1rem',
                 borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: FONTES.corpo,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
               }}

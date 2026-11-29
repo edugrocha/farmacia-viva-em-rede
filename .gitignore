@@ -6,6 +6,15 @@ npm-debug.log*
 coverage
 *.log
 
+# Environment files (never commit secrets)
+.env
+.env.*
+.env.local
+.env.*.local
+
+# npmrc (may contain auth tokens)
+.npmrc
+
 # Impeccable (ferramenta local — não versionar)
 .agents/
 .impeccable/

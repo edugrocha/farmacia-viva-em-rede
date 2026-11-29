@@ -1,18 +1,75 @@
 /**
- * Farmácia Viva em Rede - Tokens de tema CSS (variáveis globais)
+ * Tokens de tema CSS (variáveis globais). Espelho de tokens.ts.
+ * Alterar apenas em tokens.ts e manter sincronizado.
+ * Suporte a modo claro e escuro via [data-theme] no elemento html.
  */
 
-:root {
+:root,
+[data-theme="claro"] {
   --cor-primaria: #0C5C3E;
   --cor-primaria-escura: #084E33;
   --cor-primaria-suave: #E8F1ED;
   --cor-secundaria: #A489C5;
+  --cor-secundaria-escura: #8C6FB3;
+  --cor-secundaria-suave: #F3EDFA;
   --cor-acao: #FAA825;
+  --cor-acao-escura: #E09516;
+  --cor-acao-suave: #FFF4D6;
   --cor-fundo: #F4F8F5;
   --cor-superficie: #FFFFFF;
   --cor-texto-principal: #2E4045;
   --cor-texto-suave: #5A6B70;
   --cor-borda-suave: #E0E8E4;
+  --cor-borda-forte: #CBD8D2;
+  --cor-erro: #B3261E;
+  --cor-erro-suave: #FBE9E7;
+  --cor-sucesso: #0C5C3E;
+  --cor-sucesso-suave: #E8F1ED;
+  --cor-rodape-fundo: #2E4045;
+  --cor-rodape-texto: #F4F8F5;
+  /* Pares de contraste */
+  --cor-texto-sobre-primaria: #FFFFFF;
+  --cor-texto-sobre-secundaria: #FFFFFF;
+  --cor-texto-sobre-acao: #2E4045;
+  --cor-texto-sobre-acao-suave: #7A4A00;
+  --cor-texto-sobre-erro: #FFFFFF;
+  --cor-texto-sobre-sucesso: #FFFFFF;
+  /* Fundamentos */
+  --raio-borda: 8px;
+  --fonte-titulos: 'Montserrat', sans-serif;
+  --fonte-corpo: 'Inter', sans-serif;
+}
+
+[data-theme="escuro"] {
+  --cor-primaria: #7FC3A0;
+  --cor-primaria-escura: #5FA37F;
+  --cor-primaria-suave: #1E2E28;
+  --cor-secundaria: #B8A6D9;
+  --cor-secundaria-escura: #9C87C4;
+  --cor-secundaria-suave: #241E33;
+  --cor-acao: #E8B04B;
+  --cor-acao-escura: #C98F2E;
+  --cor-acao-suave: #2A2113;
+  --cor-fundo: #0E1413;
+  --cor-superficie: #161F1D;
+  --cor-texto-principal: #E9EFEC;
+  --cor-texto-suave: #A7B4B0;
+  --cor-borda-suave: #2A3633;
+  --cor-borda-forte: #3A4A45;
+  --cor-erro: #E57373;
+  --cor-erro-suave: #2A1414;
+  --cor-sucesso: #7FC3A0;
+  --cor-sucesso-suave: #1E2E28;
+  --cor-rodape-fundo: #0B1114;
+  --cor-rodape-texto: #E9EFEC;
+  /* Pares de contraste (invertidos para o tema escuro) */
+  --cor-texto-sobre-primaria: #0E1413;
+  --cor-texto-sobre-secundaria: #1A1426;
+  --cor-texto-sobre-acao: #2A2113;
+  --cor-texto-sobre-acao-suave: #F0C674;
+  --cor-texto-sobre-erro: #0E1413;
+  --cor-texto-sobre-sucesso: #0E1413;
+  /* Fundamentos */
   --raio-borda: 8px;
   --fonte-titulos: 'Montserrat', sans-serif;
   --fonte-corpo: 'Inter', sans-serif;
@@ -63,6 +120,7 @@ body {
   background-color: var(--cor-fundo);
   color: var(--cor-texto-principal);
   font-family: var(--fonte-corpo);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
@@ -78,4 +136,16 @@ p {
 :focus-visible {
   outline: 3px solid var(--cor-acao);
   outline-offset: 2px;
+}
+
+/* Superfícies do navegador tematizadas (placeholder, seleção, caret) */
+input::placeholder,
+textarea::placeholder {
+  color: var(--cor-texto-suave);
+  opacity: 1;
+}
+
+::selection {
+  background-color: var(--cor-primaria-suave);
+  color: var(--cor-texto-principal);
 }

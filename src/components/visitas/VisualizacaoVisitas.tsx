@@ -1,11 +1,12 @@
 /**
- * Farmácia Viva em Rede - Visualização e gestão de visitas agendadas
+ * Visualização e gestão de visitas agendadas.
  */
 
 import React from 'react';
 import { Cartao } from '../ui/Cartao';
 import { Cracha } from '../ui/Cracha';
-import { CORES } from '../../core/tema/tokens';
+import { FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 import type { VisitaAgendada } from '../../core/modelos/entidades';
 
 export interface VisualizacaoVisitasProps {
@@ -16,6 +17,7 @@ export interface VisualizacaoVisitasProps {
 export const VisualizacaoVisitas: React.FC<VisualizacaoVisitasProps> = ({
   visitasIniciais = [],
 }) => {
+  const CORES = usarCores();
   if (visitasIniciais.length === 0) {
     return (
       <Cartao>
@@ -42,7 +44,7 @@ export const VisualizacaoVisitas: React.FC<VisualizacaoVisitasProps> = ({
           <div>
             <div
               style={{
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 fontWeight: 700,
                 color: CORES.primaria,
                 fontSize: '0.95rem',

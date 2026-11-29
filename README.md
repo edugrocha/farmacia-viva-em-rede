@@ -69,7 +69,6 @@ npm run dev
 - [x] Criação da UI do widget de IA e botão de download mobile.
 - [ ] Integração do backend real com PostgreSQL.
 - [ ] Treinamento e conexão do Agente de IA com fontes oficiais.
-- [ ] Configuração de pipeline de CI/CD avançado.
 - [ ] Deploy em ambiente de produção.
 
 ## Autor

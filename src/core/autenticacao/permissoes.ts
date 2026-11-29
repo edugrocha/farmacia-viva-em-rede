@@ -1,13 +1,9 @@
 /**
- * Farmácia Viva em Rede - Sistema de Permissões RBAC
- * Define permissões granulares e regras de acesso por papel de usuário.
+ * Sistema de permissões RBAC: definição de permissões, mapeamento por papel e rótulos.
  */
 
 import type { Usuario, TipoUsuario } from '../modelos/entidades';
 
-/**
- * Permissões disponíveis no sistema
- */
 export type Permissao =
   | 'cadastrar_jardim'
   | 'alternar_alerta_colheita'
@@ -17,9 +13,6 @@ export type Permissao =
   | 'gerenciar_usuarios'
   | 'acessar_assistente';
 
-/**
- * Mapeamento de permissões por papel de usuário
- */
 const PERMISSOES_POR_PAPEL: Record<TipoUsuario, Permissao[]> = {
   comum: ['visualizar_mapa', 'participar_forum', 'agendar_visita', 'acessar_assistente'],
   extensionista: [
@@ -39,9 +32,6 @@ const PERMISSOES_POR_PAPEL: Record<TipoUsuario, Permissao[]> = {
   ],
 };
 
-/**
- * Rótulos amigáveis para exibição dos papéis no painel
- */
 export const ROTULOS_PAPEIS: Record<TipoUsuario, { titulo: string; descricao: string }> = {
   comum: {
     titulo: 'Usuário Comum',
@@ -57,18 +47,12 @@ export const ROTULOS_PAPEIS: Record<TipoUsuario, { titulo: string; descricao: st
   },
 };
 
-/**
- * Verifica se um usuário possui uma permissão específica
- */
 export function usuarioPossuiPermissao(usuario: Usuario | null, permissao: Permissao): boolean {
   if (!usuario) return false;
   const permissoes = PERMISSOES_POR_PAPEL[usuario.tipo_usuario];
   return permissoes.includes(permissao);
 }
 
-/**
- * Verifica se um usuário possui um dos papéis especificados
- */
 export function usuarioPossuiPapel(usuario: Usuario | null, papeis: TipoUsuario[]): boolean {
   if (!usuario) return false;
   return papeis.includes(usuario.tipo_usuario);

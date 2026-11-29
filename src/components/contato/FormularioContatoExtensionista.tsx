@@ -1,5 +1,5 @@
 /**
- * Farmácia Viva em Rede - Formulário de contato com a equipe de extensão
+ * Formulário de contato com a equipe de extensão.
  */
 
 import React, { useState } from 'react';
@@ -7,7 +7,8 @@ import { Cartao } from '../ui/Cartao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { CORES, RAIO_BORDA } from '../../core/tema/tokens';
+import { RAIO_BORDA, FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export const FormularioContatoExtensionista: React.FC = () => {
   const [nome, setNome] = useState('');
@@ -17,6 +18,7 @@ export const FormularioContatoExtensionista: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'sucesso' | 'erro'>('idle');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const CORES = usarCores();
 
   const aoSubmeter = (evento: React.FormEvent) => {
     evento.preventDefault();
@@ -51,7 +53,7 @@ export const FormularioContatoExtensionista: React.FC = () => {
           <h3
             style={{
               margin: '0.5rem 0 0',
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: FONTES.titulos,
               color: CORES.primaria,
             }}
           >
@@ -96,7 +98,9 @@ export const FormularioContatoExtensionista: React.FC = () => {
               padding: '0.75rem 1rem',
               borderRadius: RAIO_BORDA,
               border: `1px solid ${CORES.bordaSuave}`,
-              fontFamily: "'Inter', sans-serif",
+              backgroundColor: CORES.superficie,
+              color: CORES.textoPrincipal,
+              fontFamily: FONTES.corpo,
               fontSize: '1rem',
               resize: 'vertical',
             }}

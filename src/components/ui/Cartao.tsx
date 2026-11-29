@@ -1,10 +1,10 @@
 /**
- * Farmácia Viva em Rede - Componente de Cartão Padrão
  * Container com 8px de raio, fundo branco e sombra suave.
  */
 
 import React from 'react';
-import { CORES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export interface CartaoProps extends React.HTMLAttributes<HTMLDivElement> {
   fundoBranco?: boolean;
@@ -18,6 +18,7 @@ export const Cartao: React.FC<CartaoProps> = ({
   children,
   ...props
 }) => {
+  const CORES = usarCores();
   return (
     <div
       style={{

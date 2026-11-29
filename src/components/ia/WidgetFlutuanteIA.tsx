@@ -1,11 +1,11 @@
 /**
- * Farmácia Viva em Rede - Widget flutuante do assistente de IA
- * Botão fixo no canto inferior direito que abre um chat flutuante.
- * Versão MVP apenas com UI, sem backend de IA integrado.
+ * Widget flutuante do assistente de IA. Botão fixo (canto inferior direito) que abre o chat.
+ * MVP: apenas UI, sem backend de IA integrado.
  */
 
 import React, { useState } from 'react';
-import { CORES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export const WidgetFlutuanteIA: React.FC = () => {
   const [aberto, setAberto] = useState(false);
@@ -13,6 +13,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
   const [historico, setHistorico] = useState<
     Array<{ remetente: 'usuario' | 'assistente'; texto: string }>
   >([]);
+  const CORES = usarCores();
 
   const aoEnviar = (evento: React.FormEvent) => {
     evento.preventDefault();
@@ -54,7 +55,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
           borderRadius: '50%',
           border: 'none',
           backgroundColor: CORES.primaria,
-          color: '#FFFFFF',
+          color: CORES.textoSobrePrimaria,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -103,7 +104,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
           <div
             style={{
               backgroundColor: CORES.primaria,
-              color: '#FFFFFF',
+              color: CORES.textoSobrePrimaria,
               padding: '1rem 1.25rem',
               display: 'flex',
               alignItems: 'center',
@@ -111,7 +112,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: '1rem' }}>
+              <div style={{ fontFamily: FONTES.titulos, fontWeight: 700, fontSize: '1rem' }}>
                 Assistente Fitoterápico
               </div>
               <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>
@@ -125,7 +126,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#FFFFFF',
+                color: CORES.textoSobrePrimaria,
                 fontSize: '1.15rem',
                 cursor: 'pointer',
                 lineHeight: 1,
@@ -168,7 +169,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
                     maxWidth: '80%',
                     padding: '0.75rem 1rem',
                     borderRadius: RAIO_BORDA,
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: FONTES.corpo,
                     fontSize: '0.85rem',
                     lineHeight: 1.45,
                     backgroundColor:
@@ -194,7 +195,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
                 padding: '0.75rem 1rem',
                 borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: FONTES.corpo,
                   fontSize: '1rem',
                   outline: 'none',
                 }}
@@ -214,8 +215,8 @@ export const WidgetFlutuanteIA: React.FC = () => {
                 borderRadius: RAIO_BORDA,
                 border: 'none',
                 backgroundColor: CORES.primaria,
-                color: '#FFFFFF',
-                fontFamily: "'Inter', sans-serif",
+                color: CORES.textoSobrePrimaria,
+                fontFamily: FONTES.corpo,
                 fontWeight: 600,
                 cursor: 'pointer',
               }}

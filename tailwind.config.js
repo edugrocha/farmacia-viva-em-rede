@@ -1,4 +1,18 @@
+/**
+ * Farmácia Viva em Rede - Configuração Tailwind (adaptador de infraestrutura)
+ *
+ * Deriva toda a paleta, tipografia, raios e sombras da fonte canônica
+ * `src/core/tema/tokens.ts`. Não redefina cores aqui: altere os tokens.
+ */
+
 /** @type {import('tailwindcss').Config} */
+import {
+  CORES_CLARO,
+  FONTES,
+  RAIO_BORDA,
+  SOMBRAS,
+} from './src/core/tema/tokens';
+
 export default {
   content: [
     "./index.html",
@@ -7,31 +21,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* Paleta de Cores Institucional - Farmácia Viva em Rede */
+        /* Paleta de Cores Institucional - derivada de tokens.ts */
         primaria: {
-          DEFAULT: '#0C5C3E',
-          escura: '#08402B',
-          clara: '#147A53',
+          DEFAULT: CORES_CLARO.primaria,
+          escura: CORES_CLARO.primariaEscura,
+          clara: CORES_CLARO.primariaSuaveForte,
+          suave: CORES_CLARO.primariaSuave,
         },
         secundaria: {
-          DEFAULT: '#A489C5',
-          escura: '#8767AF',
-          clara: '#C4B2DC',
+          DEFAULT: CORES_CLARO.secundaria,
+          escura: CORES_CLARO.secundariaEscura,
+          clara: CORES_CLARO.secundariaSuave,
         },
         acao: {
-          DEFAULT: '#FAA825',
-          escura: '#E09215',
-          clara: '#FBC05A',
+          DEFAULT: CORES_CLARO.acao,
+          escura: CORES_CLARO.acaoEscura,
+          clara: CORES_CLARO.acaoSuave,
         },
-        'fundo-neutro': {
-          DEFAULT: '#F4F8F5',
-          claro: '#FFFFFF',
-          escuro: '#E7EFEA',
+        fundo: {
+          DEFAULT: CORES_CLARO.fundo,
+          superficie: CORES_CLARO.superficie,
         },
-        'texto-principal': {
-          DEFAULT: '#2E4045',
-          suave: '#506368',
-          escuro: '#1D2A2E',
+        texto: {
+          principal: CORES_CLARO.textoPrincipal,
+          suave: CORES_CLARO.textoSuave,
+        },
+        borda: {
+          suave: CORES_CLARO.bordaSuave,
+          forte: CORES_CLARO.bordaForte,
+        },
+        erro: {
+          DEFAULT: CORES_CLARO.erro,
+          suave: CORES_CLARO.erroSuave,
+        },
+        sucesso: {
+          DEFAULT: CORES_CLARO.sucesso,
+          suave: CORES_CLARO.sucessoSuave,
         },
       },
       fontFamily: {
@@ -42,15 +67,15 @@ export default {
       },
       borderRadius: {
         /* Raio de Borda Padronizado em 8px conforme diretriz de UI/UX */
-        padrao: '8px',
-        DEFAULT: '8px',
+        padrao: RAIO_BORDA,
+        DEFAULT: RAIO_BORDA,
       },
       boxShadow: {
-        suave: '0 4px 16px rgba(12, 92, 62, 0.08)',
-        destaque: '0 8px 24px rgba(12, 92, 62, 0.14)',
+        suave: SOMBRAS.suave,
+        media: SOMBRAS.media,
+        destaque: SOMBRAS.elevada,
       },
     },
   },
   plugins: [],
 };
-

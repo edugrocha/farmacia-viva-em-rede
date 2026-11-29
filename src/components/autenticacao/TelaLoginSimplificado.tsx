@@ -9,10 +9,12 @@ import { ROTULOS_PAPEIS } from '../../core/autenticacao/permissoes';
 import { Cartao } from '../ui/Cartao';
 import { Cracha } from '../ui/Cracha';
 import { Botao } from '../ui/Botao';
-import { CORES } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export const TelaLoginSimplificado: React.FC = () => {
   const { perfisPreConfigurados, autenticarPorPapel } = usarAutenticacao();
+  const CORES = usarCores();
 
   return (
     <Cartao>
@@ -22,7 +24,7 @@ export const TelaLoginSimplificado: React.FC = () => {
           <h3
             style={{
               margin: '0.5rem 0 0',
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: FONTES.titulos,
               color: CORES.primaria,
             }}
           >
@@ -48,7 +50,7 @@ export const TelaLoginSimplificado: React.FC = () => {
                   flexDirection: 'column',
                   gap: '0.4rem',
                   padding: '1rem',
-                  borderRadius: '8px',
+                  borderRadius: RAIO_BORDA,
                   border: `1px solid ${CORES.bordaSuave}`,
                   backgroundColor: CORES.superficie,
                   cursor: 'pointer',

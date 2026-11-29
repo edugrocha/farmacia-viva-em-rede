@@ -1,15 +1,11 @@
 /**
- * Farmácia Viva em Rede — CarrosselFotosEspecie
- *
- * Exibe as fotos da espécie (porte/hábito) de forma mobile-first:
- * - Mobile: carrossel horizontal swipeable (arraste/ponteiro) com snap e paginação.
- * - Desktop (≥ 768px): grid de 2 colunas com aspect-ratio fixo.
- * - Todas as imagens carregam lazy, com decoding assíncrono e fallback de placeholder
- *   quando a carga falha.
+ * Carrossel de fotos da espécie. Mobile: swipe horizontal com paginação.
+ * Desktop (≥ 768px): grid de 2 colunas. Imagens lazy-load com placeholder de fallback.
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { CORES, RAIO_BORDA } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 const BREAKPOINT_DESKTOP = 768;
 const ASPECT_RATIO = '4/3';
@@ -22,18 +18,27 @@ interface Props {
 export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) => {
   if (!fotos || fotos.length === 0) return null;
 
+  const CORES = usarCores();
   const [atual, setAtual] = useState(0);
   const [erros, setErros] = useState<Set<string>>(new Set());
   const [arrastando, setArrastando] = useState(false);
   const [ponteiroX, setPonteiroX] = useState(0);
   const [scrollInicio, setScrollInicio] = useState(0);
   const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' && window.innerWidth >= BREAKPOINT_DESKTOP);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const atualizar = () => setIsDesktop(window.innerWidth >= BREAKPOINT_DESKTOP);
     window.addEventListener('resize', atualizar, { passive: true });
     return () => window.removeEventListener('resize', atualizar);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = () => setPrefersReducedMotion(media.matches);
+    media.addEventListener('change', handler);
+    return () => media.removeEventListener('change', handler);
   }, []);
 
   const lidarErro = useCallback((src: string) => setErros(prev => new Set(prev).add(src)), []);
@@ -53,9 +58,9 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
       const alvo = Math.max(0, Math.min(fotos.length - 1, index));
       setAtual(alvo);
       const el = containerRef.current;
-      if (el && !isDesktop) el.scrollTo({ left: alvo * el.clientWidth, behavior: 'smooth' });
+      if (el && !isDesktop) el.scrollTo({ left: alvo * el.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     },
-    [fotos.length, isDesktop],
+    [fotos.length, isDesktop, prefersReducedMotion],
   );
 
   const aoPointerDown = useCallback(
@@ -139,7 +144,7 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
           display: 'flex',
           overflowX: 'auto',
           scrollSnapType: 'x mandatory',
-          scrollBehavior: 'smooth',
+          scrollBehavior: prefersReducedMotion ? 'auto' : 'smooth',
           scrollbarWidth: 'none',
           WebkitOverflowScrolling: 'touch',
           touchAction: arrastando ? 'none' : 'pan-y',
@@ -170,7 +175,7 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
                 borderRadius: RAIO_BORDA,
                 overflow: 'hidden',
                 backgroundColor: CORES.fundo,
-                boxShadow: `0 2px 8px ${CORES.textoSuave}20`,
+                boxShadow: SOMBRAS.suave,
               }}
             >
               {erros.has(src) ? (
@@ -203,10 +208,10 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
               boxSizing: 'border-box',
               width: 20,
               height: 6,
-              borderRadius: '3px',
+              borderRadius: RAIO_BORDA,
               backgroundColor: atual === idx ? CORES.primaria : CORES.bordaSuave,
               cursor: 'pointer',
-              transition: 'all 0.2s ease',
+              transition: prefersReducedMotion ? 'none' : 'all 0.2s ease',
               padding: 0,
             }}
           />
@@ -219,7 +224,7 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
           color: CORES.textoSuave,
           textAlign: 'center',
           margin: '0.4rem 0 0',
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: FONTES.corpo,
         }}>
           {atual + 1} de {fotos.length}
         </p>
@@ -228,26 +233,28 @@ export const CarrosselFotosEspecie: React.FC<Props> = ({ fotos, nomePopular }) =
   );
 };
 
-// ── Placeholder quando a imagem falha ao carregar ────────────────────────────
-const PlaceholderFoto: React.FC<{ label: string }> = ({ label }) => (
-  <div
-    style={{
-      width: '100%',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: CORES.primariaSuave,
-      color: CORES.primaria,
-      fontSize: '0.7rem',
-      fontFamily: "'Inter', sans-serif",
-      gap: '0.25rem',
-      textAlign: 'center',
-      padding: '0.25rem',
-    }}
-  >
-    <span style={{ fontSize: '1.5rem' }}>Foto indisponível</span>
-    {label}
-  </div>
-);
+const PlaceholderFoto: React.FC<{ label: string }> = ({ label }) => {
+  const CORES = usarCores();
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: CORES.primariaSuave,
+        color: CORES.primaria,
+        fontSize: '0.7rem',
+        fontFamily: FONTES.corpo,
+        gap: '0.25rem',
+        textAlign: 'center',
+        padding: '0.25rem',
+      }}
+    >
+      <span style={{ fontSize: '1.5rem' }}>Foto indisponível</span>
+      {label}
+    </div>
+  );
+};

@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Página Agendar Visitas / Jardins Disponíveis
- * Exibe lista completa de jardins com botão de agendamento em cada cartão.
+ * Agendar visita: lista completa de jardins com botão de agendamento em cada cartão.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -10,7 +9,8 @@ import { CartaoJardim } from '../components/jardins/CartaoJardim';
 import { ModalAgendarVisita } from '../components/visitas/ModalAgendarVisita';
 import { Cracha } from '../components/ui/Cracha';
 import { BrotoBotanico } from '../components/ui/BrotoBotanico';
-import { CORES } from '../core/tema/tokens';
+import { usarCores } from '../core/tema/usarCores';
+import { FONTES, RAIO_BORDA } from '../core/tema/tokens';
 import type { JardimMedicinal } from '../core/modelos/entidades';
 
 export const PaginaAgendarVisita: React.FC = () => {
@@ -20,6 +20,7 @@ export const PaginaAgendarVisita: React.FC = () => {
   const [modalAberto, setModalAberto] = useState(false);
   const [jardimPreSelecionado, setJardimPreSelecionado] = useState<JardimMedicinal | null>(null);
   const [mensagemSucesso, setMensagemSucesso] = useState('');
+  const CORES = usarCores();
 
   useEffect(() => {
     const carregar = async () => {
@@ -68,7 +69,7 @@ export const PaginaAgendarVisita: React.FC = () => {
         <h1
           id="titulo-agendar-visitas"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.5rem',
             fontWeight: 700,
             marginTop: '0.5rem',
@@ -87,7 +88,7 @@ export const PaginaAgendarVisita: React.FC = () => {
           role="status"
           style={{
             padding: '0.75rem',
-            borderRadius: '8px',
+            borderRadius: RAIO_BORDA,
             backgroundColor: CORES.primariaSuave,
             color: CORES.primaria,
             marginBottom: '1rem',

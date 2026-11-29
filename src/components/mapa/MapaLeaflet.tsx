@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Mapa Interativo com Leaflet
- * Exibe marcadores de jardins, localização do usuário e popups detalhados.
+ * Mapa interativo com Leaflet: marcadores de jardins, localização do usuário e popups.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -8,35 +7,12 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { JardimMedicinal } from '../../core/modelos/entidades';
-import { CORES } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 import { useIsMobile } from '../../core/tema/useMediaQuery';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
 import { useNavigate } from 'react-router-dom';
-
-// Ícone padrão do usuário (círculo azul)
-const iconeUsuario = L.divIcon({
-  className: 'icone-usuario-leaft',
-  html: `<div style="width: 18px; height: 18px; background-color: #1976D2; border: 3px solid #FFFFFF; border-radius: 50%; box-shadow: 0 0 0 6px rgba(25,118,210,0.25);"></div>`,
-  iconSize: [18, 18],
-  iconAnchor: [9, 9],
-});
-
-// Ícone padrão de jardim (pin verde)
-const iconeJardim = L.divIcon({
-  className: 'icone-jardim-leaft',
-  html: `<div style="width: 30px; height: 30px; background-color: ${CORES.primaria}; border: 3px solid #FFFFFF; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 8px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center;"><div style="width: 10px; height: 10px; background-color: ${CORES.acao}; border-radius: 50%; transform: rotate(45deg);"></div></div>`,
-  iconSize: [30, 30],
-  iconAnchor: [15, 28],
-});
-
-// Ícone de jardim com alerta de colheita ativo
-const iconeJardimColheita = L.divIcon({
-  className: 'icone-jardim-colheita-leaft',
-  html: `<div style="width: 32px; height: 32px; background-color: ${CORES.acao}; border: 3px solid #FFFFFF; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 8px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center;"><div style="width: 10px; height: 10px; background-color: ${CORES.primaria}; border-radius: 50%; transform: rotate(45deg);"></div></div>`,
-  iconSize: [32, 32],
-  iconAnchor: [16, 30],
-});
 
 interface ComponenteAjusteVisaoProps {
   coordenadas: [number, number];
@@ -66,6 +42,28 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
   const navegar = useNavigate();
   const isMobile = useIsMobile();
   const [carregandoLocalizacao, setCarregandoLocalizacao] = useState(false);
+  const CORES = usarCores();
+
+  const iconeUsuario = L.divIcon({
+    className: 'icone-usuario-leaft',
+    html: `<div style="width: 18px; height: 18px; background-color: ${CORES.primaria}; border: 3px solid ${CORES.superficie}; border-radius: 50%; box-shadow: 0 0 0 6px rgba(12, 92, 62, 0.25);"></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+  });
+
+  const iconeJardim = L.divIcon({
+    className: 'icone-jardim-leaft',
+    html: `<div style="width: 30px; height: 30px; background-color: ${CORES.primaria}; border: 3px solid ${CORES.superficie}; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 8px rgba(46, 64, 69, 0.25); display: flex; align-items: center; justify-content: center;"><div style="width: 10px; height: 10px; background-color: ${CORES.acao}; border-radius: 50%; transform: rotate(45deg);"></div></div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 28],
+  });
+
+  const iconeJardimColheita = L.divIcon({
+    className: 'icone-jardim-colheita-leaft',
+    html: `<div style="width: 32px; height: 32px; background-color: ${CORES.acao}; border: 3px solid ${CORES.superficie}; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 8px rgba(46, 64, 69, 0.25); display: flex; align-items: center; justify-content: center;"><div style="width: 10px; height: 10px; background-color: ${CORES.primaria}; border-radius: 50%; transform: rotate(45deg);"></div></div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 30],
+  });
 
   const coordenadasCentral: [number, number] = coordenadasUsuario
     ? [coordenadasUsuario.latitude, coordenadasUsuario.longitude]
@@ -90,7 +88,7 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
         position: 'relative',
         height: isMobile ? '380px' : altura,
         width: '100%',
-        borderRadius: '8px',
+            borderRadius: RAIO_BORDA,
         overflow: 'hidden',
         border: `1px solid ${CORES.bordaSuave}`,
       }}
@@ -112,7 +110,7 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
         {coordenadasUsuario && (
           <Marker position={[coordenadasUsuario.latitude, coordenadasUsuario.longitude]} icon={iconeUsuario}>
             <Popup>
-              <div style={{ fontFamily: "'Inter', sans-serif", maxWidth: '220px' }}>
+              <div style={{ fontFamily: FONTES.corpo, maxWidth: '220px' }}>
                 <strong style={{ color: CORES.primaria }}>Sua Localização</strong>
                 <div style={{ fontSize: '0.8rem', marginTop: '0.25rem', color: CORES.textoSuave }}>
                   Coordenadas obtidas via GPS
@@ -131,7 +129,7 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
             <Popup>
               <div
                 style={{
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: FONTES.corpo,
                   minWidth: isMobile ? '0' : '240px',
                   maxWidth: '100%',
                   overflowWrap: 'break-word',
@@ -194,10 +192,10 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
             zIndex: 500,
             backgroundColor: CORES.superficie,
             padding: '0.5rem 0.75rem',
-            borderRadius: '8px',
+        borderRadius: RAIO_BORDA,
             fontSize: '0.8rem',
-            fontFamily: "'Inter', sans-serif",
-            boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+            fontFamily: FONTES.corpo,
+            boxShadow: '0 2px 8px rgba(46, 64, 69, 0.15)',
           }}
         >
             Buscando sua localização...

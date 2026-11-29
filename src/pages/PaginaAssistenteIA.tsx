@@ -1,13 +1,15 @@
 /**
- * Farmácia Viva em Rede - Página Assistente de IA
+ * Assistente de IA (MVP, apenas UI).
  */
 
 import React from 'react';
 import { InterfaceAssistenteIA } from '../components/ia/InterfaceAssistenteIA';
 import { Cracha } from '../components/ui/Cracha';
-import { CORES } from '../core/tema/tokens';
+import { FONTES } from '../core/tema/tokens';
+import { usarCores } from '../core/tema/usarCores';
 
 export const PaginaAssistenteIA: React.FC = () => {
+  const CORES = usarCores();
   return (
     <section aria-labelledby="titulo-assistente">
       <div style={{ marginBottom: '1.5rem' }}>
@@ -15,7 +17,7 @@ export const PaginaAssistenteIA: React.FC = () => {
         <h1
           id="titulo-assistente"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.5rem',
             fontWeight: 700,
             marginTop: '0.5rem',

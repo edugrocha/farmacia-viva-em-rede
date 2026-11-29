@@ -6,3 +6,4 @@ export { CarrosselFotosEspecie } from './CarrosselFotosEspecie';
 export { NomenclaturaEspecie } from './NomenclaturaEspecie';
 export { MorfologiaEspecie } from './MorfologiaEspecie';
 export { AgronomiaEspecie } from './AgronomiaEspecie';
+export { FitoterapiaEspecie } from './FitoterapiaEspecie';

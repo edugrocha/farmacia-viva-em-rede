@@ -1,12 +1,9 @@
 /**
- * Farmácia Viva em Rede - Tokens de tema visual
- * Paleta oficial de cores, tipografia, raios e espaçamentos do design system.
+ * Tokens de tema visual — fonte canônica única do design system.
+ * Os adaptadores (tailwind.config.js, variaveis.css) derivam daqui.
  */
 
-/**
- * Paleta oficial de cores
- */
-export const CORES = {
+export const CORES_CLARO = {
   primaria: '#0C5C3E',
   primariaEscura: '#084E33',
   primariaSuave: '#E8F1ED',
@@ -27,24 +24,62 @@ export const CORES = {
   erroSuave: '#FBE9E7',
   sucesso: '#0C5C3E',
   sucessoSuave: '#E8F1ED',
+  rodapeFundo: '#2E4045',
+  rodapeTexto: '#F4F8F5',
+  /* Pares de contraste (primeiro plano sobre superfície) */
+  textoSobrePrimaria: '#FFFFFF',
+  textoSobreSecundaria: '#FFFFFF',
+  textoSobreAcao: '#2E4045',
+  textoSobreAcaoSuave: '#7A4A00',
+  textoSobreErro: '#FFFFFF',
+  textoSobreSucesso: '#FFFFFF',
 } as const;
 
-/**
- * Famílias tipográficas oficiais
- */
+export const CORES_ESCURO = {
+  primaria: '#7FC3A0',
+  primariaEscura: '#5FA37F',
+  primariaSuave: '#1E2E28',
+  primariaSuaveForte: '#274036',
+  secundaria: '#B8A6D9',
+  secundariaEscura: '#9C87C4',
+  secundariaSuave: '#241E33',
+  acao: '#E8B04B',
+  acaoEscura: '#C98F2E',
+  acaoSuave: '#2A2113',
+  fundo: '#0E1413',
+  superficie: '#161F1D',
+  textoPrincipal: '#E9EFEC',
+  textoSuave: '#A7B4B0',
+  bordaSuave: '#2A3633',
+  bordaForte: '#3A4A45',
+  erro: '#E57373',
+  erroSuave: '#2A1414',
+  sucesso: '#7FC3A0',
+  sucessoSuave: '#1E2E28',
+  rodapeFundo: '#0B1114',
+  rodapeTexto: '#E9EFEC',
+  /* Pares de contraste (primeiro plano sobre superfície) */
+  textoSobrePrimaria: '#0E1413',
+  textoSobreSecundaria: '#1A1426',
+  textoSobreAcao: '#2A2113',
+  textoSobreAcaoSuave: '#F0C674',
+  textoSobreErro: '#0E1413',
+  textoSobreSucesso: '#0E1413',
+} as const;
+
+export type ModoTema = 'claro' | 'escuro';
+
+export type PaletaCores = typeof CORES_CLARO | typeof CORES_ESCURO;
+
+export const CORES = CORES_CLARO;
+
 export const FONTES = {
   titulos: "'Montserrat', sans-serif",
   corpo: "'Inter', sans-serif",
 } as const;
 
-/**
- * Raio padrão de borda (8px conforme especificação)
- */
 export const RAIO_BORDA = '8px';
 
-/**
- * Sombras padronizadas
- */
 export const SOMBRAS = {
   suave: '0 1px 3px rgba(46, 64, 69, 0.08)',
   media: '0 4px 12px rgba(46, 64, 69, 0.12)',

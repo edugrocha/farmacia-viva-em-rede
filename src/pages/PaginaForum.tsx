@@ -1,17 +1,19 @@
 /**
- * Farmácia Viva em Rede - Página Fórum Interativo
+ * Fórum interativo da comunidade.
  */
 
 import React, { useEffect, useState } from 'react';
 import { repositorioForum } from '../data/repositorios';
 import { VisualizacaoForum } from '../components/forum/VisualizacaoForum';
 import { Cracha } from '../components/ui/Cracha';
-import { CORES } from '../core/tema/tokens';
+import { usarCores } from '../core/tema/usarCores';
+import { FONTES } from '../core/tema/tokens';
 import type { TopicoForum } from '../core/modelos/entidades';
 
 export const PaginaForum: React.FC = () => {
   const [topicos, setTopicos] = useState<TopicoForum[]>([]);
   const [carregando, setCarregando] = useState(true);
+  const CORES = usarCores();
 
   useEffect(() => {
     const carregar = async () => {
@@ -35,7 +37,7 @@ export const PaginaForum: React.FC = () => {
         <h1
           id="titulo-forum-pagina"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.5rem',
             fontWeight: 700,
             marginTop: '0.5rem',

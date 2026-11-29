@@ -1,13 +1,6 @@
 /**
- * Farmácia Viva em Rede - Definições de Entidades e Tipos do Domínio
- * Preparado para mapeamento direto com tabelas relacionais do PostgreSQL.
+ * Entidades e tipos do domínio. Preparado para mapeamento direto com tabelas PostgreSQL.
  */
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Espécie Vegetal (Species Information)
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ─────────────────────────────────────────────────────────────────────────────
 
 /** Ciclo de desenvolvimento da planta */
 export type CicloDesenvolvimento = 'anual' | 'bianual' | 'perene';
@@ -36,6 +29,31 @@ export type ParteUtilizada =
   | 'latex'
   | 'óleo_essencial';
 
+/** Status de validação regulatória */
+export type StatusValidacaoRegulatoria = 'validado_anvisa' | 'validado_sus' | 'em_analise' | 'nao_se_aplica';
+
+/**
+ * Validação regulatória da espécie (ANVISA/SUS)
+ */
+export interface ValidacaoRegulatoria {
+  /** Validado pela ANVISA (RDC 26/2014, Farmacopeia Brasileira) */
+  anvisa: {
+    validado?: boolean;
+    numero_registro?: string;
+    data_validacao?: string;
+    observacoes?: string;
+  };
+  /** Incluído na Relação Nacional de Plantas Medicinais de Interesse ao SUS (RENISUS) */
+  sus: {
+    incluido_renisus?: boolean;
+    codigo_renisus?: string;
+    data_inclusao?: string;
+    finalidade_terapeutica?: string;
+  };
+  /** Referências bibliográficas oficiais */
+  referencias_oficiais: string[];
+}
+
 /**
  * Entidade de Espécie Vegetal — enriquecida com dados botânicos, agronômicos
  * e de identificação visual.
@@ -45,7 +63,6 @@ export interface EspeciePlanta {
   /** Slug único da espécie, e.g. "erva-cidreira" (usado no path de imagens) */
   slug: string;
 
-  // ── Nomenclatura ──────────────────────────────────────────────────────────
   nome_popular: string;
   /** Nome científico atualizado (sinonímia incluída quando relevante) */
   nome_cientifico: string;
@@ -53,11 +70,9 @@ export interface EspeciePlanta {
   sinonimias?: string[];
   familia_botanica: string;
 
-  // ── Distribuição geográfica ───────────────────────────────────────────────
   origem: string;
   distribuicao_geografica: string;
 
-  // ── Morfologia simplificada (ID em campo) ─────────────────────────────────
   morfologia: {
     habito: string;        // ex.: "erva rasteira perene, até 60 cm"
     folhas: string;
@@ -67,10 +82,14 @@ export interface EspeciePlanta {
     aroma?: string;
   };
 
-  // ── Uso medicinal ─────────────────────────────────────────────────────────
   partes_utilizadas: ParteUtilizada[];
+  indicacoes_terapeuticas: string[];
+  contraindicacoes?: string[];
+  interacoes_medicamentosas?: string[];
+  posologia_orientativa?: string;
 
-  // ── Agronomia ─────────────────────────────────────────────────────────────
+  validacao_regulatoria: ValidacaoRegulatoria;
+
   ciclo_desenvolvimento: CicloDesenvolvimento;
   metodos_propagacao: MetodoPropagacao[];
   requisitos_climaticos: {
@@ -91,7 +110,6 @@ export interface EspeciePlanta {
   epoca_colheita: string;
   potencial_produtivo: string;
 
-  // ── Galeria fotográfica ────────────────────────────────────────────────────
   /** Fotos da espécie (imagens de porte/hábito): /assets/plants/{slug}/{arquivo}.{ext} */
   fotos: string[];
 }

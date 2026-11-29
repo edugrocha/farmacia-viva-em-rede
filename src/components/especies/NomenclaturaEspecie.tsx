@@ -1,12 +1,12 @@
 /**
- * Farmácia Viva em Rede — NomenclaturaEspecie
- * Exibe nomenclatura botânica formal: nome popular, científico, sinonímias e família.
+ * Nomenclatura botânica: nome popular, científico, sinonímias e família.
  */
 
 import React from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';
-import { CORES, FONTES } from '../../core/tema/tokens';
+import { FONTES } from '../../core/tema/tokens';
 import { Cracha } from '../ui/Cracha';
+import { usarCores } from '../../core/tema/usarCores';
 
 interface Props {
   especie: Pick<
@@ -15,7 +15,9 @@ interface Props {
   >;
 }
 
-export const NomenclaturaEspecie: React.FC<Props> = ({ especie }) => (
+export const NomenclaturaEspecie: React.FC<Props> = ({ especie }) => {
+  const CORES = usarCores();
+  return (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
     <Cracha variante="primaria">{especie.familia_botanica}</Cracha>
     <h2
@@ -47,4 +49,5 @@ export const NomenclaturaEspecie: React.FC<Props> = ({ especie }) => (
       </p>
     )}
   </div>
-);
+  );
+};

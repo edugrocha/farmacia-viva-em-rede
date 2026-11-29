@@ -1,13 +1,14 @@
 /**
- * Farmácia Viva em Rede - Widget flutuante de download do aplicativo móvel
- * Botão fixo no canto inferior esquerdo indicando download do app.
+ * Botão fixo (canto inferior esquerdo) para download do aplicativo móvel.
  */
 
 import React, { useState } from 'react';
-import { CORES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 export const WidgetFlutuanteMobile: React.FC = () => {
   const [aberto, setAberto] = useState(false);
+  const CORES = usarCores();
 
   return (
     <>
@@ -25,7 +26,7 @@ export const WidgetFlutuanteMobile: React.FC = () => {
           borderRadius: '50%',
           border: 'none',
           backgroundColor: CORES.acao,
-          color: CORES.textoPrincipal,
+          color: CORES.textoSobreAcao,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -77,7 +78,7 @@ export const WidgetFlutuanteMobile: React.FC = () => {
             <h3
               style={{
                 margin: 0,
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 fontSize: '1rem',
                 color: CORES.primaria,
               }}
@@ -112,8 +113,8 @@ export const WidgetFlutuanteMobile: React.FC = () => {
               borderRadius: RAIO_BORDA,
               border: 'none',
               backgroundColor: CORES.acao,
-              color: CORES.textoPrincipal,
-              fontFamily: "'Inter', sans-serif",
+              color: CORES.textoSobreAcao,
+              fontFamily: FONTES.corpo,
               fontWeight: 700,
               cursor: 'pointer',
             }}

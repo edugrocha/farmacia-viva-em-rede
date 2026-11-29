@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Página Jardins e Mapeamento
- * Exibe mapa interativo, filtros de busca e listagem de jardins com agendamento.
+ * Jardins e mapeamento: mapa interativo, filtros de busca e listagem com agendamento.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -18,11 +17,13 @@ import { BrotoBotanico } from '../components/ui/BrotoBotanico';
 import { CampoEntrada } from '../components/ui/CampoEntrada';
 import type { JardimMedicinal } from '../core/modelos/entidades';
 import { calcularDistanciasEOrdenar, obterLocalizacaoAtual, COORDENADAS_PADRAO } from '../services/servicoGeolocalizacao';
-import { CORES } from '../core/tema/tokens';
+import { FONTES, RAIO_BORDA } from '../core/tema/tokens';
+import { usarCores } from '../core/tema/usarCores';
 
 export const PaginaJardins: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { temPermissao } = usarAutenticacao();
+  const CORES = usarCores();
 
   const [jardins, setJardins] = useState<JardimMedicinal[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -112,7 +113,7 @@ export const PaginaJardins: React.FC = () => {
             <h1
               id="titulo-mapeamento"
               style={{
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: FONTES.titulos,
                 fontSize: '1.5rem',
                 fontWeight: 700,
                 marginTop: '0.5rem',
@@ -171,9 +172,9 @@ export const PaginaJardins: React.FC = () => {
               aria-label="Filtrar por tipo de jardim"
               style={{
                 padding: '0.75rem 1rem',
-                borderRadius: '8px',
+                borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: FONTES.corpo,
                 fontSize: '0.95rem',
               }}
             >
@@ -189,7 +190,7 @@ export const PaginaJardins: React.FC = () => {
         <h2
           id="titulo-lista-mapeamento"
           style={{
-            fontFamily: "'Montserrat', sans-serif",
+            fontFamily: FONTES.titulos,
             fontSize: '1.15rem',
             fontWeight: 700,
             marginBottom: '1rem',
@@ -203,7 +204,7 @@ export const PaginaJardins: React.FC = () => {
             role="status"
             style={{
               padding: '0.75rem',
-              borderRadius: '8px',
+              borderRadius: RAIO_BORDA,
               backgroundColor: CORES.primariaSuave,
               color: CORES.primaria,
               marginBottom: '1rem',

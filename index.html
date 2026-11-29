@@ -17,6 +17,23 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      /* Aplica o tema antes da primeira pintura para evitar FOUC (flash claro/escuro).
+         Usa a mesma chave e valores do ContextoTema (@farmacia-viva:tema: 'claro' | 'escuro'). */
+      (function () {
+        try {
+          var tema = localStorage.getItem('@farmacia-viva:tema');
+          if (tema !== 'claro' && tema !== 'escuro') {
+            tema = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'escuro'
+              : 'claro';
+          }
+          document.documentElement.setAttribute('data-theme', tema);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'claro');
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="/src/core/tema/variaveis.css" />
   </head>
   <body>

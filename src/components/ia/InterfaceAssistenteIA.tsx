@@ -1,6 +1,5 @@
 /**
- * Farmácia Viva em Rede - Interface completa do Assistente de IA
- * Versão MVP apenas com UI, sem backend de inteligência artificial integrado.
+ * Interface do assistente de IA (MVP, apenas UI).
  */
 
 import React, { useState } from 'react';
@@ -8,7 +7,8 @@ import { Cartao } from '../ui/Cartao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { CORES, RAIO_BORDA } from '../../core/tema/tokens';
+import { RAIO_BORDA, FONTES } from '../../core/tema/tokens';
+import { usarCores } from '../../core/tema/usarCores';
 
 interface MensagemAssistente {
   remetente: 'usuario' | 'assistente';
@@ -18,6 +18,7 @@ interface MensagemAssistente {
 export const InterfaceAssistenteIA: React.FC = () => {
   const [mensagemUsuario, setMensagemUsuario] = useState('');
   const [historico, setHistorico] = useState<MensagemAssistente[]>([]);
+  const CORES = usarCores();
 
   const aoEnviar = (evento: React.FormEvent) => {
     evento.preventDefault();
@@ -54,7 +55,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
           <h3
             style={{
               margin: 0,
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: FONTES.titulos,
               color: CORES.primaria,
             }}
           >
@@ -76,7 +77,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
               padding: '0.75rem',
               borderRadius: RAIO_BORDA,
               backgroundColor: CORES.acaoSuave,
-              color: '#5C3D00',
+              color: CORES.textoSobreAcaoSuave,
               fontSize: '0.85rem',
             }}
           >
@@ -97,7 +98,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
           <h3
             style={{
               margin: 0,
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: FONTES.titulos,
               color: CORES.primaria,
             }}
           >
@@ -143,7 +144,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
                     mensagem.remetente === 'usuario'
                       ? CORES.primariaSuave
                       : CORES.superficie,
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: FONTES.corpo,
                   fontSize: '0.85rem',
                   lineHeight: 1.45,
                 }}
