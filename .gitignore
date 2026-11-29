@@ -22,3 +22,6 @@ coverage
 .impeccable/
 skills-lock.json
 PRODUCT.md
+# Agentes (local)
+AGENTS.md
+.kilo/
