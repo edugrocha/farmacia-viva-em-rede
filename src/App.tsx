@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { LayoutBase } from './components/layout/LayoutBase';
 import { PaginaInicio } from './pages/PaginaInicio';
 import { PaginaJardins } from './pages/PaginaJardins';
@@ -8,6 +9,14 @@ import { PaginaAssistenteIA } from './pages/PaginaAssistenteIA';
 import { PaginaJardimDetalhes } from './pages/PaginaJardimDetalhes';
 import { PaginaSobre } from './pages/PaginaSobre';
 
+function RolarParaTopo() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 /**
  * Componente raiz: roteamento multi-pagina com react-router-dom.
  * Provedores de tema e autenticação são injetados em main.tsx.
@@ -15,6 +24,7 @@ import { PaginaSobre } from './pages/PaginaSobre';
 export function App() {
   return (
     <BrowserRouter>
+      <RolarParaTopo />
       <LayoutBase>
         <Routes>
           <Route path="/" element={<PaginaInicio />} />

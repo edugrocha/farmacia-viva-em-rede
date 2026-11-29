@@ -30,7 +30,7 @@
   /* Pares de contraste */
   --cor-texto-sobre-primaria: #FFFFFF;
   --cor-texto-sobre-secundaria: #FFFFFF;
-  --cor-texto-sobre-acao: #2E4045;
+  --cor-texto-sobre-acao: #1A1A1A;
   --cor-texto-sobre-acao-suave: #7A4A00;
   --cor-texto-sobre-erro: #FFFFFF;
   --cor-texto-sobre-sucesso: #FFFFFF;
@@ -65,7 +65,7 @@
   /* Pares de contraste (invertidos para o tema escuro) */
   --cor-texto-sobre-primaria: #0E1413;
   --cor-texto-sobre-secundaria: #1A1426;
-  --cor-texto-sobre-acao: #2A2113;
+  --cor-texto-sobre-acao: #1A1A1A;
   --cor-texto-sobre-acao-suave: #F0C674;
   --cor-texto-sobre-erro: #0E1413;
   --cor-texto-sobre-sucesso: #0E1413;
@@ -148,4 +148,18 @@ textarea::placeholder {
 ::selection {
   background-color: var(--cor-primaria-suave);
   color: var(--cor-texto-principal);
+}
+
+/* Utilitários responsivos para cards da página inicial */
+.indicadores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .indicadores-grid {
+    grid-template-columns: 1fr;
+  }
 }

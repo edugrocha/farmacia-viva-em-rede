@@ -29,7 +29,7 @@ export const CORES_CLARO = {
   /* Pares de contraste (primeiro plano sobre superfície) */
   textoSobrePrimaria: '#FFFFFF',
   textoSobreSecundaria: '#FFFFFF',
-  textoSobreAcao: '#2E4045',
+  textoSobreAcao: '#1A1A1A',
   textoSobreAcaoSuave: '#7A4A00',
   textoSobreErro: '#FFFFFF',
   textoSobreSucesso: '#FFFFFF',
@@ -61,7 +61,7 @@ export const CORES_ESCURO = {
   /* Pares de contraste (primeiro plano sobre superfície) */
   textoSobrePrimaria: '#0E1413',
   textoSobreSecundaria: '#1A1426',
-  textoSobreAcao: '#2A2113',
+  textoSobreAcao: '#1A1A1A',
   textoSobreAcaoSuave: '#F0C674',
   textoSobreErro: '#0E1413',
   textoSobreSucesso: '#0E1413',

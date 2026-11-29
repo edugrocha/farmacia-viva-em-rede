@@ -82,15 +82,9 @@ export const PaginaInicio: React.FC = () => {
       />
 
       <section aria-label="Indicadores quantitativos da rede">
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 220px))',
-            gap: '1rem',
-          }}
-        >
+        <div className="indicadores-grid" role="list">
           {cartoesIndicadores.map((cartao) => (
-            <Cartao key={cartao.titulo}>
+            <Cartao key={cartao.titulo} role="listitem">
               <div style={{ textAlign: 'center', padding: '0.5rem' }}>
                 <div
                   style={{

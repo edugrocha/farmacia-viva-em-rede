@@ -21,7 +21,7 @@ A camada mais interna. Não depende de nada externo.
 - `modelos/entidades.ts` — tipos e interfaces de domínio (espécies, jardins, usuários, visitas, fórum). Cada interface anota para qual tabela futura do PostgreSQL se destina.
 - `repositorios/contratos.ts` — interfaces abstratas (`IRepositorioUsuarios`, `IRepositorioJardins`, etc.) que definem o contrato de acesso a dados. Sem implementação concreta aqui.
 - `tema/tokens.ts` — fonte canônica única do design system: cores (claro/escuro), fontes, raio de borda, sombras.
-- `tema/variaveis.css` — espelho CSS dos tokens (variáveis globais com `[data-theme]`).
+- `tema/variaveis.css` — espelho CSS dos tokens (variáveis globais com `[data-theme]`). Inclui utilitários responsivos (ex.: `.indicadores-grid` para empilhamento mobile).
 - `tema/usarCores.ts` — hook que devolve a paleta ativa com base no tema selecionado.
 - `autenticacao/permissoes.ts` — sistema RBAC (permissões por papel de usuário).
 - `autenticacao/ContextoAutenticacao.tsx` — contexto de sessão. Depende de `IRepositorioUsuarios` (abstração), injetado via prop.
@@ -79,3 +79,46 @@ Qualquer novo código deve respeitar essa direção: nunca importe algo de `data
 5. **Registre a rota** — adicione a rota em `src/App.tsx`.
 
 Nunca coloque lógica de negócio dentro de componentes de UI. Componentes só devem renderizar e encaminhar eventos.
+
+## Mudanças Recentes (Novembro 2026)
+
+### Correção de Contraste — Botões de Ação (Âmbar)
+- **Arquivos:** `src/core/tema/tokens.ts`, `src/core/tema/variaveis.css`
+- **Alteração:** `textoSobreAcao` alterado de `#2E4045` para `#1A1A1A` em ambos os temas
+- **Resultado:** Contraste passou de ~2.58:1 (falha WCAG AA) para ~4.87:1 (passa WCAG AA para texto normal)
+- **Impacto:** Botões `variante="acao"` agora têm texto legível sobre fundo âmbar
+
+### Utilitários Responsivos — Empilhamento Mobile de Cards
+- **Arquivo:** `src/core/tema/variaveis.css`
+- **Adição:** Classe `.indicadores-grid` com grid responsivo
+  - Desktop/tablet: `repeat(auto-fit, minmax(160px, 1fr))`
+  - Mobile (≤480px): `1fr` (empilhamento vertical)
+- **Aplicação:** `src/pages/PaginaInicio.tsx` — indicadores quantitativos usam a nova classe
+- **Acessibilidade:** Adicionados `role="list"` no container e `role="listitem"` nos cards
+
+## Convenções de Código
+
+### Design System
+- **Fonte única de verdade:** `src/core/tema/tokens.ts` — nunca declare cores, fontes, raios ou sombras inline
+- **CSS espelho:** `src/core/tema/variaveis.css` deve ser mantido sincronizado com `tokens.ts`
+- **Consumo:** Use `usarCores()` para cores, `FONTES`, `RAIO_BORDA`, `SOMBRAS` de `tokens.ts`
+
+### Acessibilidade (WCAG AA)
+- Contraste mínimo 4.5:1 para texto normal, 3:1 para texto grande
+- Sempre use pares `textoSobre*` ao colocar texto sobre superfícies coloridas
+- Alvos de toque mínimos 44×44 CSS px (`Botao` já impõe `minHeight: 44px`)
+- `:focus-visible` global definido — não remova ou oculte
+- Respeite `prefers-reduced-motion: reduce`
+
+### Componentes
+- Um componente por arquivo em `src/components/ui/` (reutilizáveis) ou domínio específico
+- Props tipadas com `React.*HTMLAttributes` para estender nativo
+- Variantes via prop `variante` (não classes CSS múltiplas)
+- Estados: `disabled`, `loading`, `erro` quando aplicável
+
+### Arquitetura
+- **Regra de ouro:** Camadas internas não conhecem externas
+- `core/` → puro (sem React, sem banco, sem framework)
+- `data/` → implementa contratos do `core/`
+- `components/`, `pages/` → consomem `core/` e `data/`, não são consumidos
+- Nunca importe de `data/` ou `components/` dentro de `core/`
