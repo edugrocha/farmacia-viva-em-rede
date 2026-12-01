@@ -1,13 +1,11 @@
-/**
- * Modal de cadastro de jardim medicinal.
- */
+// Modal de cadastro de jardim medicinal.
 
 import React, { useState } from 'react';
 import { Botao } from '../ui/Botao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Cracha } from '../ui/Cracha';
 import { Cartao } from '../ui/Cartao';
-import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES, SOBREPOSICAO_MODAL } from '../../core/tema/tokens';
 import { repositorioJardins } from '../../data/repositorios';
 import type { JardimMedicinal, TipoJardim } from '../../core/modelos/entidades';
 import { useDialogA11y } from '../../core/tema/useDialogA11y';
@@ -113,7 +111,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgba(46, 64, 69, 0.6)',
+        backgroundColor: SOBREPOSICAO_MODAL,
         padding: '1rem',
         overflowY: 'auto',
       }}
@@ -161,7 +159,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
 
         <form onSubmit={aoSubmeter} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <CampoEntrada rotulo="Nome do jardim *" value={nome} onChange={(e) => setNome(e.target.value)} required />
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.75rem' }}>
             <CampoEntrada
               rotulo="Nome do responsável *"
               value={nomeResponsavel}
@@ -176,7 +174,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
             />
           </div>
           <CampoEntrada rotulo="Endereço completo *" value={endereco} onChange={(e) => setEndereco(e.target.value)} required />
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.75rem' }}>
             <CampoEntrada rotulo="Latitude" value={latitude} onChange={(e) => setLatitude(e.target.value)} />
             <CampoEntrada rotulo="Longitude" value={longitude} onChange={(e) => setLongitude(e.target.value)} />
           </div>
@@ -189,6 +187,7 @@ export const ModalCadastrarJardim: React.FC<ModalCadastrarJardimProps> = ({
               onChange={(e) => setTipoJardim(e.target.value as TipoJardim)}
               style={{
                 padding: '0.75rem 1rem',
+                minHeight: '44px',
                 borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
                 fontFamily: FONTES.corpo,

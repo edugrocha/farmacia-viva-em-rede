@@ -1,7 +1,5 @@
-/**
- * Carrossel de fotos da espécie. Mobile: swipe horizontal com paginação.
- * Desktop (≥ 768px): grid de 2 colunas. Imagens lazy-load com placeholder de fallback.
- */
+// Carrossel de fotos: no mobile, deslize horizontal com paginação; no desktop
+// (≥768px), grade de 2 colunas. Imagens com lazy-load e fallback de erro.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FONTES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';

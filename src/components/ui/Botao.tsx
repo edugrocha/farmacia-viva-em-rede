@@ -1,6 +1,4 @@
-/**
- * Botão com variantes de cor e 8px de raio de borda.
- */
+// Botão com variantes de cor, tamanhos e raio de 8px.
 
 import React from 'react';
 import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';

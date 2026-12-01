@@ -1,6 +1,4 @@
-/**
- * Nomenclatura botânica: nome popular, científico, sinonímias e família.
- */
+// Nomenclatura botânica: nome popular, científico, sinonímias e família.
 
 import React from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';

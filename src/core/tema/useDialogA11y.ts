@@ -1,8 +1,5 @@
-/**
- * Farmácia Viva em Rede - Acessibilidade de diálogos modais.
- * Foca o primeiro elemento ao abrir, prende o foco (Tab/Shift+Tab),
- * fecha com Esc e devolve o foco ao elemento anterior ao fechar.
- */
+// Acessibilidade de modais: foca o primeiro item ao abrir, prende o Tab,
+// fecha no Esc e devolve o foco ao sair.
 import { useEffect, useRef } from 'react';
 
 export function useDialogA11y<T extends HTMLElement>(onClose: () => void, enabled = true) {

@@ -133,6 +133,18 @@ export interface Usuario {
 }
 
 /**
+ * Versão pública do usuário: a mesma entidade, sem o hash de senha.
+ * É o único formato que pode trafegar para o cliente.
+ */
+export type UsuarioPublico = Omit<Usuario, 'senha_hash'>;
+
+/** Remove o hash de senha antes de qualquer payload que vai ao cliente. */
+export function paraUsuarioPublico(usuario: Usuario): UsuarioPublico {
+  const { senha_hash: _hash, ...publico } = usuario;
+  return publico;
+}
+
+/**
  * DTO para criação de novos usuários
  */
 export interface CriarUsuarioDTO {
@@ -223,7 +235,7 @@ export interface VisitaAgendada {
   criado_em: string;
   /** Relacionamentos populados opcionalmente (JOINs no PostgreSQL) */
   jardim?: JardimMedicinal;
-  usuario?: Usuario;
+  usuario?: UsuarioPublico;
 }
 
 /**
@@ -282,9 +294,11 @@ export interface TopicoForum {
   titulo: string;
   descricao: string;
   imagens: string[];
+  videos?: string[];
+  arquivos?: string[];
   criado_em: string;
   /** Relacionamentos populados opcionalmente (JOINs no PostgreSQL) */
-  usuario?: Usuario;
+  usuario?: UsuarioPublico;
   comentarios: ComentarioForum[];
 }
 
@@ -296,6 +310,8 @@ export interface CriarTopicoDTO {
   titulo: string;
   descricao: string;
   imagens?: string[];
+  videos?: string[];
+  arquivos?: string[];
 }
 
 /**

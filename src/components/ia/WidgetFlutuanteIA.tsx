@@ -1,10 +1,11 @@
 /**
- * Widget flutuante do assistente de IA. Botão fixo (canto inferior direito) que abre o chat.
- * MVP: apenas UI, sem backend de IA integrado.
+ * Balão flutuante do assistente de IA (canto inferior direito). Abre um chat
+ * de demonstração; ainda não há backend de IA por trás.
  */
 
 import React, { useState } from 'react';
 import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { useDialogA11y } from '../../core/tema/useDialogA11y';
 import { usarCores } from '../../core/tema/usarCores';
 
 export const WidgetFlutuanteIA: React.FC = () => {
@@ -14,6 +15,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
     Array<{ remetente: 'usuario' | 'assistente'; texto: string }>
   >([]);
   const CORES = usarCores();
+  const dialogRef = useDialogA11y<HTMLDivElement>(() => setAberto(false), aberto);
 
   const aoEnviar = (evento: React.FormEvent) => {
     evento.preventDefault();
@@ -45,6 +47,8 @@ export const WidgetFlutuanteIA: React.FC = () => {
         type="button"
         onClick={() => setAberto((v) => !v)}
         aria-label={aberto ? 'Fechar assistente de IA' : 'Abrir assistente de IA'}
+        aria-expanded={aberto}
+        aria-controls="dialog-assistente-ia"
         style={{
           position: 'fixed',
           bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
@@ -83,8 +87,11 @@ export const WidgetFlutuanteIA: React.FC = () => {
 
       {aberto && (
         <div
+          ref={dialogRef}
+          id="dialog-assistente-ia"
           role="dialog"
-          aria-label="Assistente de inteligência artificial"
+          aria-modal="true"
+          aria-labelledby="titulo-assistente-ia"
           style={{
             position: 'fixed',
             bottom: 'calc(6.5rem + env(safe-area-inset-bottom))',
@@ -112,7 +119,7 @@ export const WidgetFlutuanteIA: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontFamily: FONTES.titulos, fontWeight: 700, fontSize: '1rem' }}>
+              <div id="titulo-assistente-ia" style={{ fontFamily: FONTES.titulos, fontWeight: 700, fontSize: '1rem' }}>
                 Assistente Fitoterápico
               </div>
               <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>
@@ -130,6 +137,11 @@ export const WidgetFlutuanteIA: React.FC = () => {
                 fontSize: '1.15rem',
                 cursor: 'pointer',
                 lineHeight: 1,
+                minWidth: '44px',
+                minHeight: '44px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
               ×

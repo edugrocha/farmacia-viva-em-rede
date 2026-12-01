@@ -1,6 +1,4 @@
-/**
- * Cabeçalho da página de detalhes do jardim: nome, crachá e ações (voltar / agendar visita).
- */
+// Cabeçalho dos detalhes do jardim: nome, crachá e ações (voltar / agendar).
 
 import React from 'react';
 import { Cracha } from '../ui/Cracha';

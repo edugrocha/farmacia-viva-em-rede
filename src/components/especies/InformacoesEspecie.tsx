@@ -1,7 +1,5 @@
-/**
- * Container de informações de uma espécie. Mobile-first: coluna única, grid 2 colunas ≥ 768px.
- * Abas: Botânica, Cultivo e Fitoterapia.
- */
+// Informações da espécie em abas (Botânica, Cultivo, Fitoterapia).
+// Mobile-first: coluna única; a partir de 768px, duas colunas.
 
 import React, { useState } from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';

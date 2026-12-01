@@ -1,7 +1,5 @@
-/**
- * Tokens de tema visual — fonte canônica única do design system.
- * Os adaptadores (tailwind.config.js, variaveis.css) derivam daqui.
- */
+// Tokens visuais: a fonte única do design system.
+// tailwind.config.js e variaveis.css são espelhos daqui.
 
 export const CORES_CLARO = {
   primaria: '#0C5C3E',
@@ -26,7 +24,7 @@ export const CORES_CLARO = {
   sucessoSuave: '#E8F1ED',
   rodapeFundo: '#2E4045',
   rodapeTexto: '#F4F8F5',
-  /* Pares de contraste (primeiro plano sobre superfície) */
+  // Pares de contraste (texto sobre a cor de superfície)
   textoSobrePrimaria: '#FFFFFF',
   textoSobreSecundaria: '#FFFFFF',
   textoSobreAcao: '#1A1A1A',
@@ -58,7 +56,7 @@ export const CORES_ESCURO = {
   sucessoSuave: '#1E2E28',
   rodapeFundo: '#0B1114',
   rodapeTexto: '#E9EFEC',
-  /* Pares de contraste (primeiro plano sobre superfície) */
+  // Pares de contraste (texto sobre a cor de superfície)
   textoSobrePrimaria: '#0E1413',
   textoSobreSecundaria: '#1A1426',
   textoSobreAcao: '#1A1A1A',
@@ -85,3 +83,6 @@ export const SOMBRAS = {
   media: '0 4px 12px rgba(46, 64, 69, 0.12)',
   elevada: '0 8px 24px rgba(46, 64, 69, 0.16)',
 } as const;
+
+// Fundo escurecido atrás dos modais (mesmo valor em vários modais).
+export const SOBREPOSICAO_MODAL = 'rgba(46, 64, 69, 0.6)';

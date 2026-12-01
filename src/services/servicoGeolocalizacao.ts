@@ -1,7 +1,5 @@
-/**
- * Serviço de geolocalização e cálculo de distâncias.
- * Usa navigator.geolocation com fallbacks e fórmula de Haversine.
- */
+// Geolocalização e cálculo de distâncias (fórmula de Haversine), com
+// fallbacks quando o navegador não oferece a posição do usuário.
 
 import type { JardimMedicinal } from '../core/modelos/entidades';
 
@@ -32,9 +30,7 @@ export interface JardimComDistancia extends JardimMedicinal {
   distanciaFormatada: string;
 }
 
-/**
- * Coordenadas de referência padrão (IFPE Jaboatão dos Guararapes - PE).
- */
+// Coordenadas de referência padrão (IFPE Jaboatão dos Guararapes - PE).
 export const COORDENADAS_PADRAO: Coordenadas = {
   latitude: -8.1620,
   longitude: -34.9435,

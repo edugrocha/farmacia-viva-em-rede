@@ -1,6 +1,4 @@
-/**
- * Cartão de jardim medicinal com informações e ações de agendamento.
- */
+// Cartão de jardim com informações e ações de agendamento.
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';

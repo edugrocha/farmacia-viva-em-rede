@@ -1,6 +1,4 @@
-/**
- * Interface do assistente de IA (MVP, apenas UI).
- */
+// Interface do assistente de IA (MVP, só interface).
 
 import React, { useState } from 'react';
 import { Cartao } from '../ui/Cartao';
@@ -52,7 +50,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
       <Cartao>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Cracha variante="acao">Fontes Oficiais</Cracha>
-          <h3
+          <h2
             style={{
               margin: 0,
               fontFamily: FONTES.titulos,
@@ -60,7 +58,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
             }}
           >
             Assistente Fitoterápico Institucional
-          </h3>
+          </h2>
           <p style={{ margin: 0, lineHeight: 1.6, color: CORES.textoPrincipal }}>
             Este assistente foi desenhado para orientar a comunidade sobre uso seguro de plantas
             medicinais com base em fontes oficiais brasileiras.
@@ -95,7 +93,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
             marginBottom: '0.75rem',
           }}
         >
-          <h3
+          <h2
             style={{
               margin: 0,
               fontFamily: FONTES.titulos,
@@ -103,7 +101,7 @@ export const InterfaceAssistenteIA: React.FC = () => {
             }}
           >
             Chat com o Assistente
-          </h3>
+          </h2>
           <Cracha variante="neutra">MVP</Cracha>
         </div>
 

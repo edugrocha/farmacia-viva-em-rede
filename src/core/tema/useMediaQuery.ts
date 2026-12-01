@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Hook de media query responsivo.
- * Permite adaptar estilos inline (que não aceitam @media) ao contexto mobile.
- */
+// Media query reativa: permite adaptar estilos inline (que não aceitam @media).
 import { useEffect, useState } from 'react';
 
 export function useMediaQuery(query: string): boolean {
@@ -20,5 +17,5 @@ export function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-/** true em viewports de celular (<= 767px). */
+/** true em telas de celular (até 767px). */
 export const useIsMobile = (): boolean => useMediaQuery('(max-width: 767px)');

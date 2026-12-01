@@ -1,5 +1,6 @@
 node_modules
 dist
+build
 .vite
 .venv
 venv
@@ -17,11 +18,32 @@ coverage
 # npmrc (may contain auth tokens)
 .npmrc
 
-# Impeccable (ferramenta local — não versionar)
+# Backups / arquivos temporários / swap de editor
+*.bak
+*.orig
+*~
+*.swp
+*.swo
+*.local
+*.dev
+.history/
+
+# Arquivos de sistema operacional
+Thumbs.db
+Desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Impeccable (ferramenta local — não versionar).
+# Os relatórios em .impeccable/audit/ contêm caminhos absolutos da máquina
+# (file:/home/...) e notas internas de risco; por isso ficam de fora do repo.
 .agents/
 .impeccable/
 skills-lock.json
 PRODUCT.md
-# Agentes (local)
 AGENTS.md
 .kilo/
+.codex/

@@ -1,6 +1,4 @@
-/**
- * Container com 8px de raio, fundo branco e sombra suave.
- */
+// Cartão com raio de 8px, fundo de superfície e sombra suave.
 
 import React from 'react';
 import { RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';

@@ -1,6 +1,4 @@
-/**
- * Detalhes do jardim. Layout mobile-first com seção expandível por espécie.
- */
+// Detalhes do jardim, com seção expansível por espécie (layout mobile-first).
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -20,10 +18,6 @@ import { FONTES, RAIO_BORDA } from '../core/tema/tokens';
 import { usarCores } from '../core/tema/usarCores';
 import type { JardimMedicinal } from '../core/modelos/entidades';
 import type { EspeciePlanta } from '../core/modelos/entidades';
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Componente
-// ─────────────────────────────────────────────────────────────────────────────
 
 export const PaginaJardimDetalhes: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -75,7 +69,6 @@ export const PaginaJardimDetalhes: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      {/* ── Banner de sucesso ─────────────────────────────────────────────── */}
       {mensagemSucesso && (
         <div
           role="status"
@@ -103,7 +96,7 @@ export const PaginaJardimDetalhes: React.FC = () => {
         onAgendar={() => setModalVisitaAberto(true)}
       />
 
-      {/* ── Grid: info + mapa ─────────────────────────────────────────────── */}
+      {/* Grid: informações + mapa */}
       <div
         style={{
           display: 'grid',
@@ -111,9 +104,9 @@ export const PaginaJardimDetalhes: React.FC = () => {
           gap: '1.25rem',
         }}
       >
-        {/* Informações do Jardim */}
+        {/* Informações do jardim */}
         <Cartao>
-          <Secao titulo="Informações do Jardim">
+          <Secao titulo="Informações do Jardim" nivel={2}>
             <InfoRow label="Responsável" valor={jardim.nome_responsavel} />
             <InfoRow label="Contato" valor={jardim.contato_responsavel} />
             <InfoRow label="Endereço" valor={jardim.endereco} />
@@ -138,9 +131,9 @@ export const PaginaJardimDetalhes: React.FC = () => {
         />
       </div>
 
-      {/* ── Espécies disponíveis ──────────────────────────────────────────── */}
+      {/* Espécies disponíveis */}
       <Cartao>
-        <Secao titulo="Espécies Disponíveis">
+        <Secao titulo="Espécies Disponíveis" nivel={2}>
           <p style={{ fontSize: '0.82rem', color: CORES.textoSuave, margin: '0 0 0.75rem', fontFamily: FONTES.corpo }}>
             Selecione uma espécie para ver informações botânicas detalhadas.
           </p>

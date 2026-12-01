@@ -1,6 +1,4 @@
-/**
- * Visualização e gestão de visitas agendadas.
- */
+// Lista de visitas agendadas.
 
 import React from 'react';
 import { Cartao } from '../ui/Cartao';

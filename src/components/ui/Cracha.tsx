@@ -1,6 +1,4 @@
-/**
- * Etiqueta visual com variantes de cor e 8px de raio (primaria, secundaria, acao, neutra).
- */
+// Etiqueta colorida (primária, secundária, ação, neutra, sucesso, perigo).
 
 import React from 'react';
 import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';

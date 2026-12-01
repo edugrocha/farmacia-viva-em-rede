@@ -1,6 +1,4 @@
-/**
- * Página principal: indicadores, mapa interativo e formulário de contato.
- */
+// Página inicial: indicadores, mapa de jardins e formulário de contato.
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -176,20 +174,7 @@ export const PaginaInicio: React.FC = () => {
         )}
       </section>
 
-      <section aria-labelledby="titulo-contato">
-        <Cracha variante="secundaria">Contato</Cracha>
-        <h2
-          id="titulo-contato"
-          style={{
-            fontFamily: FONTES.titulos,
-            fontSize: '1.5rem',
-            fontWeight: 700,
-            marginTop: '0.5rem',
-            marginBottom: '1rem',
-          }}
-        >
-          Entre em Contato com a Equipe de Extensão
-        </h2>
+      <section aria-labelledby="titulo-contato">              
         <FormularioContatoExtensionista />
       </section>
     </div>

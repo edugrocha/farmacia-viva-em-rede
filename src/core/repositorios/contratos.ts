@@ -1,10 +1,9 @@
-/**
- * Contratos de repositório: interfaces abstratas de acesso a dados.
- * Preparado para migração direta para PostgreSQL via drivers SQL.
- */
+// Contratos de acesso a dados. São as interfaces que os repositórios
+// concretos implementam — hoje em memória, amanhã direto no PostgreSQL.
 
 import type {
   Usuario,
+  UsuarioPublico,
   CriarUsuarioDTO,
   FiltroUsuariosDTO,
   JardimMedicinal,
@@ -21,10 +20,11 @@ import type {
 } from '../modelos/entidades';
 
 export interface IRepositorioUsuarios {
-  listarTodos(): Promise<Usuario[]>;
-  buscarPorId(id: number): Promise<Usuario | null>;
-  buscarPorEmail(email: string): Promise<Usuario | null>;
-  listarPorFiltro(filtro: FiltroUsuariosDTO): Promise<Usuario[]>;
+  // Leituras voltadas ao cliente devolvem UsuarioPublico (sem senha_hash).
+  listarTodos(): Promise<UsuarioPublico[]>;
+  buscarPorId(id: number): Promise<UsuarioPublico | null>;
+  buscarPorEmail(email: string): Promise<UsuarioPublico | null>;
+  listarPorFiltro(filtro: FiltroUsuariosDTO): Promise<UsuarioPublico[]>;
   criar(dados: CriarUsuarioDTO): Promise<Usuario>;
   atualizar(id: number, dados: Partial<Usuario>): Promise<Usuario | null>;
   remover(id: number): Promise<boolean>;
@@ -61,6 +61,6 @@ export interface IRepositorioForum {
 }
 
 export interface IRepositorioImagensEspecies {
-  /** Retorna os caminhos públicos das fotos da espécie (ex.: /assets/plants/{slug}/*.jpg). */
+  // Caminhos públicos das fotos da espécie (ex.: /assets/plants/{slug}/*.jpg).
   obterFotosEspecie(slug: string): Promise<string[]>;
 }

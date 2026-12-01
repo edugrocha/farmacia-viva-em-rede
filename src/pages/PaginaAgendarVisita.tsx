@@ -1,6 +1,4 @@
-/**
- * Agendar visita: lista completa de jardins com botão de agendamento em cada cartão.
- */
+// Agendar visita: lista de jardins com botão de agendamento em cada cartão.
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -106,22 +104,39 @@ export const PaginaAgendarVisita: React.FC = () => {
       {carregando ? (
         <p style={{ color: CORES.textoSuave }}>Carregando jardins disponíveis...</p>
       ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1rem',
-          }}
-        >
-          {jardins.map((jardim) => (
-            <CartaoJardim
-              key={jardim.id}
-              jardim={jardim}
-              podeGerenciarAlertas={false}
-              aoAlternarAlertaColheita={aoAlternarAlertaColheita}
-            />
-          ))}
-        </div>
+        <>
+          <h2
+            style={{
+              position: 'absolute',
+              width: '1px',
+              height: '1px',
+              padding: 0,
+              margin: '-1px',
+              overflow: 'hidden',
+              clip: 'rect(0, 0, 0, 0)',
+              whiteSpace: 'nowrap',
+              border: 0,
+            }}
+          >
+            Jardins disponíveis
+          </h2>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '1rem',
+            }}
+          >
+            {jardins.map((jardim) => (
+              <CartaoJardim
+                key={jardim.id}
+                jardim={jardim}
+                podeGerenciarAlertas={false}
+                aoAlternarAlertaColheita={aoAlternarAlertaColheita}
+              />
+            ))}
+          </div>
+        </>
       )}
 
       <ModalAgendarVisita

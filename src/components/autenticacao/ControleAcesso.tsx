@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Controle de acesso baseado em permissões (RBAC)
- * Renderiza o conteúdo apenas se o usuário ativo possuir a permissão exigida.
- */
+// Mostra o conteúdo só para quem tem a permissão exigida (RBAC).
 
 import React from 'react';
 import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';

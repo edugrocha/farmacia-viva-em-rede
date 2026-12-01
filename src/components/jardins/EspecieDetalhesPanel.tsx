@@ -1,6 +1,4 @@
-/**
- * Painel de detalhes da espécie selecionada. Renderiza InformacoesEspecie quando ativo.
- */
+// Painel com os detalhes da espécie selecionada (nada aparece se não houver seleção).
 
 import React from 'react';
 import { usarCores } from '../../core/tema/usarCores';

@@ -1,6 +1,4 @@
-/**
- * Jardins e mapeamento: mapa interativo, filtros de busca e listagem com agendamento.
- */
+// Jardins e mapeamento: mapa, filtros de busca e listagem com agendamento.
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';

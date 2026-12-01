@@ -1,8 +1,5 @@
-/**
- * Farmacia Viva em Rede - Dados iniciais mocados para o MVP
- * Região de referência: entorno do campus IFPE Jaboatão dos Guararapes (PE).
- * Simula o conteúdo do PostgreSQL enquanto o banco não é integrado.
- */
+// Dados de exemplo do MVP (região do IFPE Jaboatão dos Guararapes, PE).
+// Simulam o conteúdo do PostgreSQL enquanto o banco não é integrado.
 
 import type { Usuario, JardimMedicinal, VisitaAgendada, TopicoForum, ComentarioForum } from '../../core/modelos/entidades';
 

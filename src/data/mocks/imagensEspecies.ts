@@ -1,17 +1,11 @@
-/**
- * Farmácia Viva em Rede — Manifesto de Imagens de Espécies
- *
- * Mapeamento centralizado (única fonte da verdade) entre o slug da espécie
- * (EspeciePlanta.slug) e os caminhos públicos das fotos disponíveis em
- * /assets/plants/{slug}/.
- *
- * Regras:
- * - Chave = slug da espécie (lowercase, hifenizado, ASCII).
- * - Valor = array de caminhos relativos a /public, ex.: '/assets/plants/alecrim/alecrim1.jpg'.
- * - Os nomes de arquivo são mantidos exatamente como estão no disco (case-sensitive),
- *   pois nem todos seguem a convenção {slug}N.ext (ex.: 'Guaco1.png', 'capimsanto1.jpg').
- * - Espécies com menos de 2 fotos no disco expõem apenas o que existe.
- */
+// Manifesto de imagens: liga o slug da espécie aos caminhos das fotos em
+// /assets/plants/{slug}/. É a fonte única desse mapeamento.
+//
+// - Chave = slug (lowercase, hifenizado, ASCII).
+// - Valor = caminhos relativos a /public.
+// - Os nomes no disco são mantidos como estão (case-sensitive), pois nem todos
+//   seguem {slug}N.ext (ex.: 'Guaco1.png', 'capimsanto1.jpg').
+// - Espécies com menos de 2 fotos expõem só o que existe.
 
 import type { EspeciePlanta } from '../../core/modelos/entidades';
 
@@ -44,12 +38,12 @@ export const IMAGENS_POR_ESPECIE: Record<string, string[]> = {
   ],
 };
 
-/** Retorna as fotos cadastradas para o slug, ou array vazio quando não houver. */
+/** Fotos cadastradas para o slug, ou lista vazia quando não houver. */
 export function obterFotosEspecie(slug: string): string[] {
   return IMAGENS_POR_ESPECIE[slug] ?? [];
 }
 
-/** Aplica as fotos do manifesto a uma entidade de espécie (sem mutar o original). */
+/** Aplica as fotos do manifesto a uma espécie (sem alterar a original). */
 export function especieComFotos(especie: EspeciePlanta): EspeciePlanta {
   return { ...especie, fotos: obterFotosEspecie(especie.slug) };
 }

@@ -1,6 +1,4 @@
-/**
- * Barrel exports — componentes de espécies vegetais
- */
+// Reexporta os componentes de espécies vegetais.
 export { InformacoesEspecie } from './InformacoesEspecie';
 export { CarrosselFotosEspecie } from './CarrosselFotosEspecie';
 export { NomenclaturaEspecie } from './NomenclaturaEspecie';

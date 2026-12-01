@@ -1,6 +1,4 @@
-/**
- * Ícone de broto decorativo que cresce ao contribuir com a rede. Respeita prefers-reduced-motion.
- */
+// Broto decorativo que "cresce" ao contribuir. Respeita prefers-reduced-motion.
 import React from 'react';
 import { usarCores } from '../../core/tema/usarCores';
 

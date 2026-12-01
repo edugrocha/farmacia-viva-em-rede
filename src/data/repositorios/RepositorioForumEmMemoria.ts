@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Repositório do Fórum em Memória
- * Simulação do repositório PostgreSQL enquanto o banco não é integrado.
- */
+// Repositório do fórum em memória. Simula o PostgreSQL enquanto o banco não entra.
 
 import type { IRepositorioForum } from '../../core/repositorios/contratos';
 import type { TopicoForum, CriarTopicoDTO, FiltroTopicosDTO, ComentarioForum, CriarComentarioDTO } from '../../core/modelos/entidades';
@@ -55,6 +52,8 @@ export class RepositorioForumEmMemoria implements IRepositorioForum {
     const novo: TopicoForum = {
       id: proximoId,
       imagens: dados.imagens ?? [],
+      videos: dados.videos ?? [],
+      arquivos: dados.arquivos ?? [],
       comentarios: [],
       ...dados,
       criado_em: new Date().toISOString(),

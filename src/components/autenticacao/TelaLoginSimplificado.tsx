@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Tela de login simplificado com RBAC
- * Permite alternar entre perfis pré-configurados com 1 clique.
- */
+// Tela de login simplificado: alterna entre perfis pré-configurados com 1 clique.
 
 import React from 'react';
 import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';

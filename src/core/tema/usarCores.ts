@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Hook para acessar cores do tema atual
- * Retorna a paleta de cores correspondente ao modo ativo (claro/escuro).
- */
+// Devolve a paleta de cores do tema ativo (claro ou escuro).
 
 import { usarTema } from './ContextoTema';
 import { CORES_CLARO, CORES_ESCURO } from './tokens';

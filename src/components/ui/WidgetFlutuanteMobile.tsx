@@ -1,14 +1,16 @@
 /**
- * Botão fixo (canto inferior esquerdo) para download do aplicativo móvel.
+ * Botão fixo no canto inferior esquerdo que anuncia o futuro app móvel.
  */
 
 import React, { useState } from 'react';
 import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { useDialogA11y } from '../../core/tema/useDialogA11y';
 import { usarCores } from '../../core/tema/usarCores';
 
 export const WidgetFlutuanteMobile: React.FC = () => {
   const [aberto, setAberto] = useState(false);
   const CORES = usarCores();
+  const dialogRef = useDialogA11y<HTMLDivElement>(() => setAberto(false), aberto);
 
   return (
     <>
@@ -16,6 +18,8 @@ export const WidgetFlutuanteMobile: React.FC = () => {
         type="button"
         onClick={() => setAberto((v) => !v)}
         aria-label="Baixar aplicativo móvel"
+        aria-expanded={aberto}
+        aria-controls="dialog-app-mobile"
         style={{
           position: 'fixed',
           bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
@@ -56,8 +60,11 @@ export const WidgetFlutuanteMobile: React.FC = () => {
 
       {aberto && (
         <div
+          ref={dialogRef}
+          id="dialog-app-mobile"
           role="dialog"
-          aria-label="Download do aplicativo móvel"
+          aria-modal="true"
+          aria-labelledby="titulo-app-mobile"
           style={{
             position: 'fixed',
             bottom: 'calc(6.5rem + env(safe-area-inset-bottom))',
@@ -76,6 +83,7 @@ export const WidgetFlutuanteMobile: React.FC = () => {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3
+              id="titulo-app-mobile"
               style={{
                 margin: 0,
                 fontFamily: FONTES.titulos,
@@ -96,6 +104,11 @@ export const WidgetFlutuanteMobile: React.FC = () => {
                 cursor: 'pointer',
                 color: CORES.textoPrincipal,
                 lineHeight: 1,
+                minWidth: '44px',
+                minHeight: '44px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
               ×

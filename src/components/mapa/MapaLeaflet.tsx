@@ -1,13 +1,11 @@
-/**
- * Mapa interativo com Leaflet: marcadores de jardins, localização do usuário e popups.
- */
+// Mapa Leaflet com marcadores de jardins, posição do usuário e popups.
 
 import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { JardimMedicinal } from '../../core/modelos/entidades';
-import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA, SOMBRAS } from '../../core/tema/tokens';
 import { usarCores } from '../../core/tema/usarCores';
 import { useIsMobile } from '../../core/tema/useMediaQuery';
 import { Botao } from '../ui/Botao';
@@ -23,6 +21,31 @@ const ComponenteAjusteVisao: React.FC<ComponenteAjusteVisaoProps> = ({ coordenad
   useEffect(() => {
     mapa.setView(coordenadas, 14);
   }, [coordenadas, mapa]);
+  return null;
+};
+
+// Torna o mapa operável por teclado: o container recebe foco e as setas movem a vista.
+const ComponenteTeclado: React.FC<{ rotulo: string }> = ({ rotulo }) => {
+  const mapa = useMap();
+  useEffect(() => {
+    const el = mapa.getContainer();
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', rotulo);
+
+    const aoTeclar = (evento: KeyboardEvent) => {
+      const passo = evento.shiftKey ? 120 : 60;
+      if (evento.key === 'ArrowUp') mapa.panBy([0, passo]);
+      else if (evento.key === 'ArrowDown') mapa.panBy([0, -passo]);
+      else if (evento.key === 'ArrowLeft') mapa.panBy([passo, 0]);
+      else if (evento.key === 'ArrowRight') mapa.panBy([-passo, 0]);
+      else return;
+      evento.preventDefault();
+    };
+
+    el.addEventListener('keydown', aoTeclar);
+    return () => el.removeEventListener('keydown', aoTeclar);
+  }, [mapa, rotulo]);
   return null;
 };
 
@@ -97,6 +120,7 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
         center={coordenadasCentral}
         zoom={14}
         scrollWheelZoom={false}
+        keyboard={false}
         style={{ height: '100%', width: '100%' }}
         bounds={jardins.length > 0 ? limitesMapa : undefined}
         boundsOptions={{ padding: [40, 40] }}
@@ -106,6 +130,7 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <ComponenteAjusteVisao coordenadas={coordenadasCentral} />
+        <ComponenteTeclado rotulo="Mapa de jardins medicinais. Use as setas do teclado para mover o mapa." />
 
         {coordenadasUsuario && (
           <Marker position={[coordenadasUsuario.latitude, coordenadasUsuario.longitude]} icon={iconeUsuario}>
@@ -187,19 +212,89 @@ export const MapaLeaflet: React.FC<MapaLeafletProps> = ({
         <div
           style={{
             position: 'absolute',
-            bottom: '1rem',
+            top: '1rem',
             left: '1rem',
             zIndex: 500,
             backgroundColor: CORES.superficie,
             padding: '0.5rem 0.75rem',
-        borderRadius: RAIO_BORDA,
+            borderRadius: RAIO_BORDA,
             fontSize: '0.8rem',
             fontFamily: FONTES.corpo,
-            boxShadow: '0 2px 8px rgba(46, 64, 69, 0.15)',
+            boxShadow: SOMBRAS.media,
           }}
         >
             Buscando sua localização...
         </div>
+      )}
+
+      {jardins.length > 0 && (
+        <details
+          style={{
+            position: 'absolute',
+            bottom: '1rem',
+            left: '1rem',
+            zIndex: 500,
+            maxWidth: 'min(340px, calc(100% - 2rem))',
+            backgroundColor: CORES.superficie,
+            border: `1px solid ${CORES.bordaSuave}`,
+            borderRadius: RAIO_BORDA,
+            boxShadow: SOMBRAS.media,
+            fontFamily: FONTES.corpo,
+          }}
+        >
+          <summary
+            style={{
+              cursor: 'pointer',
+              padding: '0.6rem 0.75rem',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              color: CORES.primaria,
+            }}
+          >
+            Ver jardins como lista
+          </summary>
+          <ul
+            style={{
+              listStyle: 'none',
+              margin: 0,
+              padding: '0.25rem 0.5rem 0.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.35rem',
+              maxHeight: '50vh',
+              overflowY: 'auto',
+            }}
+          >
+            {jardins.map((jardim) => (
+              <li
+                key={jardim.id}
+                style={{ padding: '0.5rem 0.25rem', borderTop: `1px solid ${CORES.bordaSuave}` }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '0.85rem', color: CORES.primaria }}>
+                  {jardim.nome}
+                </div>
+                <div style={{ fontSize: '0.78rem', color: CORES.textoSuave }}>
+                  {jardim.endereco}
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                  <Botao
+                    variante="acao"
+                    tamanho="pequeno"
+                    onClick={() => {
+                      if (aoSolicitarVisita) aoSolicitarVisita(jardim.id);
+                      else navegar(`/agendar-visita?jardim=${jardim.id}`);
+                    }}
+                  >
+                    Agendar
+                  </Botao>
+                  <Botao variante="contorno" tamanho="pequeno" onClick={() => navegar(`/jardim/${jardim.id}`)}>
+                    Detalhes
+                  </Botao>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

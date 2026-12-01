@@ -1,6 +1,4 @@
-/**
- * Formulário de contato com a equipe de extensão.
- */
+// Formulário de contato com a equipe de extensão.
 
 import React, { useState } from 'react';
 import { Cartao } from '../ui/Cartao';
@@ -51,6 +49,7 @@ export const FormularioContatoExtensionista: React.FC = () => {
         <div>
           <Cracha variante="secundaria">Contato</Cracha>
           <h3
+            id="titulo-contato"
             style={{
               margin: '0.5rem 0 0',
               fontFamily: FONTES.titulos,

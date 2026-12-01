@@ -1,6 +1,4 @@
-/**
- * Seção Hero com contadores e apresentação institucional.
- */
+// Abertura da página inicial: título institucional e contadores da rede.
 
 import React from 'react';
 import { Botao } from '../ui/Botao';
@@ -47,7 +45,7 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <Cracha variante="acao">Saúde Comunitária e Plantas Medicinais</Cracha>
+        <Cracha variante="acao">Saúde Comunitária e Meio Ambiente</Cracha>
         <h1
           style={{
             fontFamily: FONTES.titulos,
@@ -70,7 +68,7 @@ export const SecaoHero: React.FC<SecaoHeroProps> = ({
             margin: 0,
           }}
         >
-          Plataforma colaborativa para mapear hortos medicinais urbanos, agendar visitas
+          Plataforma colaborativa para mapear hortos medicinais, agendar visitas
           técnicas, trocar saberes tradicionais e orientar a comunidade com base em fontes
           oficiais de saúde.
         </p>

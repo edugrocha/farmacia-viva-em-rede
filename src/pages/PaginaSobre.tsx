@@ -1,6 +1,4 @@
-/**
- * Página Sobre: missão, princípios, papéis e compromissos do projeto.
- */
+// Página Sobre: missão, princípios, papéis e compromissos do projeto.
 
 import React from 'react';
 import { Link } from 'react-router-dom';

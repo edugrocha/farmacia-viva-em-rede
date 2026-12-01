@@ -1,7 +1,5 @@
-/**
- * Farmácia Viva em Rede - Fábrica e Registro Central de Repositórios
- * Ponto de injeção de dependência do Repository Pattern.
- */
+// Ponto de injeção de dependência: instâncias únicas dos repositórios
+// em memória, ligadas entre si e exportadas para o resto da aplicação.
 
 import { RepositorioUsuariosEmMemoria } from './RepositorioUsuariosEmMemoria';
 import { RepositorioJardinsEmMemoria } from './RepositorioJardinsEmMemoria';

@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Repositório de Visitas em Memória
- * Simulação do repositório PostgreSQL enquanto o banco não é integrado.
- */
+// Repositório de visitas em memória. Simula o PostgreSQL enquanto o banco não entra.
 
 import type { IRepositorioVisitas } from '../../core/repositorios/contratos';
 import type { VisitaAgendada, CriarVisitaDTO, FiltroVisitasDTO } from '../../core/modelos/entidades';

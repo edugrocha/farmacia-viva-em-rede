@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Contexto de Tema (Light/Dark Mode)
- * Gerencia o estado do tema visual com persistência no localStorage.
- */
+// Tema claro/escuro: guarda a preferência no localStorage e aplica no <html>.
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { ModoTema } from './tokens';

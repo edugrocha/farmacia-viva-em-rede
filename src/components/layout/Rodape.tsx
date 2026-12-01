@@ -1,6 +1,4 @@
-/**
- * Rodapé institucional com links e contato.
- */
+// Rodapé institucional com links e contato.
 
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -55,11 +53,14 @@ export const Rodape: React.FC = () => {
           <Link to="/forum" style={{ color: CORES.rodapeTexto, textDecoration: 'none', fontSize: '0.85rem' }}>
             Fórum
           </Link>
-          <Link to="/assistente" style={{ color: CORES.rodapeTexto, textDecoration: 'none', fontSize: '0.85rem' }}>
-            Assistente de IA
+          <Link to="/publicacoes" style={{ color: CORES.rodapeTexto, textDecoration: 'none', fontSize: '0.85rem' }}>
+            Publicações
           </Link>
           <Link to="/sobre" style={{ color: CORES.rodapeTexto, textDecoration: 'none', fontSize: '0.85rem' }}>
             Sobre
+          </Link>
+          <Link to="/assistente" style={{ color: CORES.rodapeTexto, textDecoration: 'none', fontSize: '0.85rem' }}>
+            Assistente de IA
           </Link>
         </div>
       </div>

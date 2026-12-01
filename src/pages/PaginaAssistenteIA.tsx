@@ -1,6 +1,4 @@
-/**
- * Assistente de IA (MVP, apenas UI).
- */
+// Assistente de IA (MVP, só interface).
 
 import React from 'react';
 import { InterfaceAssistenteIA } from '../components/ia/InterfaceAssistenteIA';

@@ -1,6 +1,4 @@
-/**
- * Fórum interativo da comunidade.
- */
+// Fórum interativo da comunidade.
 
 import React, { useEffect, useState } from 'react';
 import { repositorioForum } from '../data/repositorios';

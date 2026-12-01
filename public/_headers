@@ -1,0 +1,11 @@
+# Cabeçalhos de segurança para hospedagem estática (Netlify/Cloudflare Pages).
+# O CSP é aplicado por cabeçalho (preferencial); não há meta CSP para não quebrar o dev server.
+# 'unsafe-inline' em style-src é necessário: o React aplica estilos inline e há <style> em componentes.
+# script-src 'self' sem unsafe-inline/unsafe-eval: o bootstrap de tema virou /theme-init.js.
+# img-src inclui os tiles do OpenStreetMap (a/b/c) usados pelo Leaflet.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()

@@ -1,6 +1,4 @@
-/**
- * Par rótulo/valor em linha, tipografia corpo e cores do tema.
- */
+// Linha "rótulo: valor" com a tipografia do corpo.
 
 import React from 'react';
 import { FONTES } from '../../core/tema/tokens';

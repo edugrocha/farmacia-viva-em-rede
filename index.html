@@ -3,37 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
       content="Farmácia Viva em Rede - Plataforma comunitária para mapeamento de hortos medicinais, agendamento de visitas e troca de saberes tradicionais."
     />
     <title>Farmácia Viva em Rede</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      /* Aplica o tema antes da primeira pintura para evitar FOUC (flash claro/escuro).
-         Usa a mesma chave e valores do ContextoTema (@farmacia-viva:tema: 'claro' | 'escuro'). */
-      (function () {
-        try {
-          var tema = localStorage.getItem('@farmacia-viva:tema');
-          if (tema !== 'claro' && tema !== 'escuro') {
-            tema = window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'escuro'
-              : 'claro';
-          }
-          document.documentElement.setAttribute('data-theme', tema);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'claro');
-        }
-      })();
-    </script>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/src/core/tema/variaveis.css" />
   </head>
   <body>

@@ -1,7 +1,4 @@
-/**
- * Farmácia Viva em Rede - Repositório de Jardins em Memória
- * Simulação do repositório PostgreSQL enquanto o banco não é integrado.
- */
+// Repositório de jardins em memória. Simula o PostgreSQL enquanto o banco não entra.
 
 import type { IRepositorioJardins } from '../../core/repositorios/contratos';
 import type { JardimMedicinal, CriarJardimDTO, FiltroJardinsDTO } from '../../core/modelos/entidades';

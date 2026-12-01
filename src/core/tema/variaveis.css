@@ -1,8 +1,6 @@
-/**
- * Tokens de tema CSS (variáveis globais). Espelho de tokens.ts.
- * Alterar apenas em tokens.ts e manter sincronizado.
- * Suporte a modo claro e escuro via [data-theme] no elemento html.
- */
+/* Variáveis CSS globais — espelho de tokens.ts.
+   Troque valores em tokens.ts e mantenha este arquivo sincronizado.
+   O tema claro/escuro é controlado por [data-theme] no <html>. */
 
 :root,
 [data-theme="claro"] {
@@ -27,6 +25,7 @@
   --cor-sucesso-suave: #E8F1ED;
   --cor-rodape-fundo: #2E4045;
   --cor-rodape-texto: #F4F8F5;
+  --cor-sobreposicao-modal: rgba(46, 64, 69, 0.6);
   /* Pares de contraste */
   --cor-texto-sobre-primaria: #FFFFFF;
   --cor-texto-sobre-secundaria: #FFFFFF;
@@ -62,6 +61,7 @@
   --cor-sucesso-suave: #1E2E28;
   --cor-rodape-fundo: #0B1114;
   --cor-rodape-texto: #E9EFEC;
+  --cor-sobreposicao-modal: rgba(46, 64, 69, 0.6);
   /* Pares de contraste (invertidos para o tema escuro) */
   --cor-texto-sobre-primaria: #0E1413;
   --cor-texto-sobre-secundaria: #1A1426;

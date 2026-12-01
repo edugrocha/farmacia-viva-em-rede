@@ -1,6 +1,5 @@
-/**
- * Tabela de características morfológicas (hábito, folhas, flores, frutos, raiz, aroma) para identificação em campo.
- */
+// Tabela de morfologia (hábito, folhas, flores, frutos, raiz, aroma) para
+// identificação em campo.
 
 import React from 'react';
 import type { EspeciePlanta } from '../../core/modelos/entidades';

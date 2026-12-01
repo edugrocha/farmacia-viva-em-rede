@@ -6,6 +6,7 @@ import { PaginaJardins } from './pages/PaginaJardins';
 import { PaginaForum } from './pages/PaginaForum';
 import { PaginaAgendarVisita } from './pages/PaginaAgendarVisita';
 import { PaginaAssistenteIA } from './pages/PaginaAssistenteIA';
+import { PaginaPublicacoes } from './pages/PaginaPublicacoes';
 import { PaginaJardimDetalhes } from './pages/PaginaJardimDetalhes';
 import { PaginaSobre } from './pages/PaginaSobre';
 
@@ -17,10 +18,7 @@ function RolarParaTopo() {
   return null;
 }
 
-/**
- * Componente raiz: roteamento multi-pagina com react-router-dom.
- * Provedores de tema e autenticação são injetados em main.tsx.
- */
+// Roteamento da aplicação. Tema e autenticação são injetados em main.tsx.
 export function App() {
   return (
     <BrowserRouter>
@@ -33,6 +31,7 @@ export function App() {
           <Route path="/forum" element={<PaginaForum />} />
           <Route path="/agendar-visita" element={<PaginaAgendarVisita />} />
           <Route path="/assistente" element={<PaginaAssistenteIA />} />
+          <Route path="/publicacoes" element={<PaginaPublicacoes />} />
           <Route path="/sobre" element={<PaginaSobre />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

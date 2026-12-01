@@ -1,13 +1,12 @@
-/**
- * Modal de criação de tópico no fórum.
- */
+// Modal para criar um novo tópico no fórum.
 
 import React, { useState } from 'react';
 import { Cartao } from '../ui/Cartao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { AnexosTopico, type AnexosTopicoValor } from './AnexosTopico';
+import { RAIO_BORDA, SOMBRAS, FONTES, SOBREPOSICAO_MODAL } from '../../core/tema/tokens';
 import { repositorioForum } from '../../data/repositorios';
 import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';
 import type { TopicoForum } from '../../core/modelos/entidades';
@@ -28,7 +27,7 @@ export const ModalCriarTopico: React.FC<ModalCriarTopicoProps> = ({
   const { usuarioAtivo } = usarAutenticacao();
   const [titulo, setTitulo] = useState('');
   const [descricao, setDescricao] = useState('');
-  const [imagens, setImagens] = useState('');
+  const [anexos, setAnexos] = useState<AnexosTopicoValor>({ imagens: [], videos: [], arquivos: [] });
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
   const CORES = usarCores();
@@ -51,27 +50,20 @@ export const ModalCriarTopico: React.FC<ModalCriarTopicoProps> = ({
       return;
     }
 
-    const listaImagens = imagens
-      .split(',')
-      .map((i) => i.trim())
-      .filter(Boolean);
-    if (listaImagens.length > 3) {
-      setErro('Limite de 3 imagens por tópico.');
-      return;
-    }
-
     setCarregando(true);
     try {
       const novoTopico = await repositorioForum.criarTopico({
         usuario_id: usuarioAtivo.id,
         titulo: titulo.trim(),
         descricao: descricao.trim(),
-        imagens: listaImagens,
+        imagens: anexos.imagens,
+        videos: anexos.videos,
+        arquivos: anexos.arquivos,
       });
       aoCriar(novoTopico);
       setTitulo('');
       setDescricao('');
-      setImagens('');
+      setAnexos({ imagens: [], videos: [], arquivos: [] });
       aoFechar();
     } catch (erroInterno) {
       setErro(
@@ -95,7 +87,7 @@ export const ModalCriarTopico: React.FC<ModalCriarTopicoProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgba(46, 64, 69, 0.6)',
+        backgroundColor: SOBREPOSICAO_MODAL,
         padding: '1rem',
       }}
     >
@@ -171,12 +163,7 @@ export const ModalCriarTopico: React.FC<ModalCriarTopicoProps> = ({
               }}
             />
           </div>
-          <CampoEntrada
-            rotulo="URLs de imagens (opcional, até 3)"
-            value={imagens}
-            onChange={(e) => setImagens(e.target.value)}
-            placeholder="https://exemplo.com/1.jpg, https://exemplo.com/2.jpg"
-          />
+          <AnexosTopico valor={anexos} aoAlterar={setAnexos} />
 
           {erro && (
             <div

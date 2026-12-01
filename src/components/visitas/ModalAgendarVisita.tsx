@@ -1,13 +1,11 @@
-/**
- * Modal de agendamento de visita.
- */
+// Modal de agendamento de visita.
 
 import React, { useEffect, useState } from 'react';
 import { Cartao } from '../ui/Cartao';
 import { Botao } from '../ui/Botao';
 import { CampoEntrada } from '../ui/CampoEntrada';
 import { Cracha } from '../ui/Cracha';
-import { RAIO_BORDA, SOMBRAS, FONTES } from '../../core/tema/tokens';
+import { RAIO_BORDA, SOMBRAS, FONTES, SOBREPOSICAO_MODAL } from '../../core/tema/tokens';
 import { repositorioVisitas } from '../../data/repositorios';
 import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';
 import type { JardimMedicinal, VisitaAgendada } from '../../core/modelos/entidades';
@@ -103,7 +101,7 @@ export const ModalAgendarVisita: React.FC<ModalAgendarVisitaProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgba(46, 64, 69, 0.6)',
+        backgroundColor: SOBREPOSICAO_MODAL,
         padding: '1rem',
       }}
     >
@@ -163,6 +161,7 @@ export const ModalAgendarVisita: React.FC<ModalAgendarVisitaProps> = ({
               onChange={(e) => setJardimId(e.target.value === '' ? '' : Number(e.target.value))}
               style={{
                 padding: '0.75rem 1rem',
+                minHeight: '44px',
                 borderRadius: RAIO_BORDA,
                 border: `1px solid ${CORES.bordaSuave}`,
                 fontFamily: FONTES.corpo,

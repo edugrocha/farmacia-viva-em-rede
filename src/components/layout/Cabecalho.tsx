@@ -1,7 +1,4 @@
-/**
- * Cabeçalho de navegação principal: barra superior fixa com logo, menu hambúrguer,
- * seletor de tema, avatar do usuário e navegação.
- */
+// Barra superior fixa: logo, menu (hambúrguer no mobile), tema e conta do usuário.
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -22,8 +19,9 @@ const ITENS_MENU: ItemMenu[] = [
   { caminho: '/', rotulo: 'Início' },
   { caminho: '/jardins', rotulo: 'Jardins e Mapeamento' },
   { caminho: '/forum', rotulo: 'Fórum Interativo' },
-  { caminho: '/assistente', rotulo: 'Assistente de IA' },
+  { caminho: '/publicacoes', rotulo: 'Publicações' },
   { caminho: '/sobre', rotulo: 'Sobre' },
+  { caminho: '/assistente', rotulo: 'Assistente de IA' },
 ];
 
 export const Cabecalho: React.FC = () => {

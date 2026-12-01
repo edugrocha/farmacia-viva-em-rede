@@ -1,6 +1,4 @@
-/**
- * Grade de chips clicáveis das plantas disponíveis; alterna a espécie selecionada.
- */
+// Chips clicáveis das plantas do jardim; alternam a espécie selecionada.
 
 import React from 'react';
 import { buscarEspeciePorSlug } from '../../data/mocks/especiesMock';
@@ -43,6 +41,7 @@ export const EspecieChips: React.FC<EspecieChipsProps> = ({
               alignItems: 'center',
               gap: '0.3rem',
               padding: '0.4rem 0.9rem',
+              minHeight: '44px',
               borderRadius: RAIO_BORDA,
               fontFamily: FONTES.corpo,
               fontSize: '0.82rem',

@@ -1,6 +1,4 @@
-/**
- * Layout base com cabeçalho, conteúdo e rodapé.
- */
+// Estrutura de página: cabeçalho, conteúdo e rodapé, mais os widgets flutuantes.
 
 import React from 'react';
 import { Cabecalho } from './Cabecalho';

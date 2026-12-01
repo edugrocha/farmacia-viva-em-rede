@@ -1,5 +1,10 @@
 /**
- * Sistema de permissões RBAC: definição de permissões, mapeamento por papel e rótulos.
+ * Módulo de política RBAC — a fonte única de papéis e permissões.
+ *
+ * É puro (sem React, sem I/O), então pode ser chamado tanto pela UI quanto,
+ * no futuro, pelos handlers do servidor. As checagens na UI são cosméticas:
+ * a aplicação real das permissões precisa acontecer no servidor, usando estas
+ * mesmas funções sobre a identidade revalidada na fronteira de confiança.
  */
 
 import type { Usuario, TipoUsuario } from '../modelos/entidades';
@@ -47,13 +52,19 @@ export const ROTULOS_PAPEIS: Record<TipoUsuario, { titulo: string; descricao: st
   },
 };
 
-export function usuarioPossuiPermissao(usuario: Usuario | null, permissao: Permissao): boolean {
+export function usuarioPossuiPermissao(
+  usuario: Pick<Usuario, 'tipo_usuario'> | null,
+  permissao: Permissao
+): boolean {
   if (!usuario) return false;
   const permissoes = PERMISSOES_POR_PAPEL[usuario.tipo_usuario];
   return permissoes.includes(permissao);
 }
 
-export function usuarioPossuiPapel(usuario: Usuario | null, papeis: TipoUsuario[]): boolean {
+export function usuarioPossuiPapel(
+  usuario: Pick<Usuario, 'tipo_usuario'> | null,
+  papeis: TipoUsuario[]
+): boolean {
   if (!usuario) return false;
   return papeis.includes(usuario.tipo_usuario);
 }

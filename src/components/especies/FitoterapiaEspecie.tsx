@@ -1,7 +1,5 @@
-/**
- * Dados fitoterápicos: partes utilizadas, indicações, contraindicações,
- * interações, posologia e validação regulatória (ANVISA/SUS).
- */
+// Dados fitoterápicos: partes, indicações, contraindicações, interações,
+// posologia e validação regulatória (ANVISA/SUS).
 
 import React from 'react';
 import type { EspeciePlanta, ParteUtilizada, ValidacaoRegulatoria } from '../../core/modelos/entidades';
@@ -71,7 +69,7 @@ export const FitoterapiaEspecie: React.FC<Props> = ({ especie }) => {
           <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             {especie.contraindicacoes.map((contra, idx) => (
               <li key={idx} style={{ fontSize: '0.83rem', fontFamily: FONTES.corpo, color: CORES.erro, lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                <span style={{ flexShrink: 0, fontWeight: 700 }}>⚠</span>
+                <span aria-hidden="true" style={{ flexShrink: 0, fontWeight: 700 }}>⚠</span>
                 <span>{contra}</span>
               </li>
             ))}
@@ -85,7 +83,7 @@ export const FitoterapiaEspecie: React.FC<Props> = ({ especie }) => {
           <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             {especie.interacoes_medicamentosas.map((interacao, idx) => (
               <li key={idx} style={{ fontSize: '0.83rem', fontFamily: FONTES.corpo, color: CORES.textoSuave, lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                <span style={{ flexShrink: 0 }}>🔄</span>
+                <span aria-hidden="true" style={{ flexShrink: 0 }}>🔄</span>
                 <span>{interacao}</span>
               </li>
             ))}

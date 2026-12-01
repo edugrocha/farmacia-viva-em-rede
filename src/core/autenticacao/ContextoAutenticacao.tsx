@@ -1,43 +1,24 @@
 /**
- * Contexto global de autenticação e sessão. Gerencia o usuário ativo com
- * persistência local e verificação de permissões (RBAC).
+ * Sessão global da aplicação: guarda quem está logado, restaura a sessão
+ * salva e responde perguntas de permissão (RBAC).
  *
- * Depende da abstração `IRepositorioUsuarios` (core), não de uma implementação
- * concreta de dados. A instância é injetada via prop.
+ * A identidade chega pelo adaptador de autenticação (fronteira de confiança),
+ * nunca direto do localStorage. O domínio não conhece a implementação de dados.
  */
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import type { Usuario, TipoUsuario } from '../modelos/entidades';
-import type { IRepositorioUsuarios } from '../repositorios/contratos';
-import { Permissao, usuarioPossuiPermissao, usuarioPossuiPapel } from './permissoes';
-import { repositorioUsuarios as repositorioUsuariosPadrao } from '../../data/repositorios';
-
-const CHAVE_ARMAZENAMENTO_SESSAO = '@farmacia-viva:sessao-usuario';
-
-interface SessaoSalva {
-  id: number;
-}
-
-/**
- * Valida que o objeto armazenado no localStorage tem o formato esperado
- * de sessão ({ id: number }), evitando cast inseguro em JSON.parse.
- */
-function ehSessaoValida(dados: unknown): dados is SessaoSalva {
-  return (
-    typeof dados === 'object' &&
-    dados !== null &&
-    'id' in dados &&
-    typeof (dados as SessaoSalva).id === 'number'
-  );
-}
+import type { UsuarioPublico, TipoUsuario } from '../modelos/entidades';
+import type { IAutenticacaoAdapter } from './contratoAutenticacao';
+import type { Permissao } from './permissoes';
+import { usuarioPossuiPermissao, usuarioPossuiPapel } from './permissoes';
 
 export interface ContextoAutenticacaoTipo {
-  /** Usuário ativo na sessão atual ou null se deslogado */
-  usuarioAtivo: Usuario | null;
+  /** Usuário ativo na sessão atual (sem hash de senha) ou null se deslogado */
+  usuarioAtivo: UsuarioPublico | null;
   /** Estado de carregamento da sessão */
   carregando: boolean;
-  /** Lista de usuários pré-configurados para login instantâneo */
-  perfisPreConfigurados: Usuario[];
+  /** Lista de perfis disponíveis para login instantâneo (MVP) */
+  perfisPreConfigurados: UsuarioPublico[];
   /** Autentica um usuário instantaneamente pelo tipo de perfil */
   autenticarPorPapel: (papel: TipoUsuario) => Promise<void>;
   /** Autentica um usuário diretamente pelo seu id */
@@ -52,90 +33,69 @@ export interface ContextoAutenticacaoTipo {
 
 export interface ProvedorAutenticacaoProps {
   children: React.ReactNode;
-  /** Repositório de usuários (abstração). Padrão: instância em memória wireada. */
-  repositorioUsuarios?: IRepositorioUsuarios;
+  /** Adaptador de autenticação (fronteira de confiança) injetado pela composição raiz. */
+  autenticacao: IAutenticacaoAdapter;
 }
 
 const ContextoAutenticacao = createContext<ContextoAutenticacaoTipo | undefined>(undefined);
 
 export const ProvedorAutenticacao: React.FC<ProvedorAutenticacaoProps> = ({
   children,
-  repositorioUsuarios = repositorioUsuariosPadrao,
+  autenticacao,
 }) => {
-  const [usuarioAtivo, setUsuarioAtivo] = useState<Usuario | null>(null);
-  const [perfisPreConfigurados, setPerfisPreConfigurados] = useState<Usuario[]>([]);
+  const [usuarioAtivo, setUsuarioAtivo] = useState<UsuarioPublico | null>(null);
+  const [perfisPreConfigurados, setPerfisPreConfigurados] = useState<UsuarioPublico[]>([]);
   const [carregando, setCarregando] = useState<boolean>(true);
 
-  // Inicialização e recuperação da sessão salva
   useEffect(() => {
+    let cancelado = false;
+
     async function inicializarSessao() {
       try {
         setCarregando(true);
-        const todosUsuarios = await repositorioUsuarios.listarTodos();
-        setPerfisPreConfigurados(todosUsuarios);
+        const perfis = await autenticacao.listarPerfis();
+        if (cancelado) return;
+        setPerfisPreConfigurados(perfis);
 
-        const sessaoSalva = localStorage.getItem(CHAVE_ARMAZENAMENTO_SESSAO);
-        if (sessaoSalva) {
-          try {
-            const dadosParsed = JSON.parse(sessaoSalva);
-            if (ehSessaoValida(dadosParsed)) {
-              const usuarioEncontrado = todosUsuarios.find((u) => u.id === dadosParsed.id);
-              if (usuarioEncontrado) {
-                setUsuarioAtivo(usuarioEncontrado);
-                return;
-              }
-            }
-          } catch {
-            // Ignora sessão corrompida e cai para o perfil padrão.
-          }
+        // O adaptador revalida o indicador local; um id inventado não vira sessão.
+        const restaurado = await autenticacao.restaurarSessao();
+        if (cancelado) return;
+        if (restaurado) {
+          setUsuarioAtivo(restaurado);
+          return;
         }
 
-        const perfilPadrao =
-          todosUsuarios.find((u) => u.tipo_usuario === 'comum') || todosUsuarios[0];
+        const perfilPadrao = perfis.find((u) => u.tipo_usuario === 'comum') || perfis[0];
         if (perfilPadrao) {
-          setUsuarioAtivo(perfilPadrao);
-          localStorage.setItem(
-            CHAVE_ARMAZENAMENTO_SESSAO,
-            JSON.stringify({ id: perfilPadrao.id })
-          );
+          const autenticado = await autenticacao.autenticarPorId(perfilPadrao.id);
+          if (!cancelado) setUsuarioAtivo(autenticado);
         }
       } catch (erro) {
         console.error('Falha ao inicializar sessão de usuário:', erro);
       } finally {
-        setCarregando(false);
+        if (!cancelado) setCarregando(false);
       }
     }
 
     inicializarSessao();
-  }, [repositorioUsuarios]);
+    return () => {
+      cancelado = true;
+    };
+  }, [autenticacao]);
 
   const autenticarPorPapel = async (papel: TipoUsuario) => {
-    const usuarioAlvo = perfisPreConfigurados.find((u) => u.tipo_usuario === papel);
-    if (!usuarioAlvo) {
-      throw new Error(`Nenhum perfil cadastrado encontrado para o papel '${papel}'.`);
-    }
+    const usuarioAlvo = await autenticacao.autenticarPorPapel(papel);
     setUsuarioAtivo(usuarioAlvo);
-    localStorage.setItem(
-      CHAVE_ARMAZENAMENTO_SESSAO,
-      JSON.stringify({ id: usuarioAlvo.id })
-    );
   };
 
   const autenticarPorId = async (id: number) => {
-    const usuarioAlvo = perfisPreConfigurados.find((u) => u.id === id);
-    if (!usuarioAlvo) {
-      throw new Error(`Usuário com ID ${id} não encontrado nos registros.`);
-    }
+    const usuarioAlvo = await autenticacao.autenticarPorId(id);
     setUsuarioAtivo(usuarioAlvo);
-    localStorage.setItem(
-      CHAVE_ARMAZENAMENTO_SESSAO,
-      JSON.stringify({ id: usuarioAlvo.id })
-    );
   };
 
   const encerrarSessao = () => {
     setUsuarioAtivo(null);
-    localStorage.removeItem(CHAVE_ARMAZENAMENTO_SESSAO);
+    void autenticacao.encerrarSessao();
   };
 
   const temPermissao = (permissao: Permissao): boolean => {
@@ -167,9 +127,7 @@ export const ProvedorAutenticacao: React.FC<ProvedorAutenticacaoProps> = ({
   );
 };
 
-/**
- * Hook de acesso aos dados de autenticação e RBAC. Lança erro se usado fora do provedor.
- */
+/** Acesso aos dados de autenticação e RBAC. Lança erro se usado fora do provedor. */
 export function usarAutenticacao(): ContextoAutenticacaoTipo {
   const contexto = useContext(ContextoAutenticacao);
   if (!contexto) {

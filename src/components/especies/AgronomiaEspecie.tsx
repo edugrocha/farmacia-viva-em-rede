@@ -1,7 +1,4 @@
-/**
- * Dados agronômicos de uma espécie: ciclo, propagação, requisitos climáticos/edáficos,
- * épocas de plantio/colheita e potencial produtivo.
- */
+// Dados agronômicos: ciclo, propagação, clima, solo, épocas e produção.
 
 import React from 'react';
 import type { EspeciePlanta, MetodoPropagacao, ParteUtilizada } from '../../core/modelos/entidades';

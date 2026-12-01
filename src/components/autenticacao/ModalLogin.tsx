@@ -1,14 +1,11 @@
-/**
- * Farmácia Viva em Rede - Modal de login simulado
- * Versão MVP apenas com UI de seleção de perfil, sem backend de autenticação.
- */
+// Modal de login do MVP: escolha de perfil, sem backend de autenticação.
 
 import React from 'react';
 import { usarAutenticacao } from '../../core/autenticacao/ContextoAutenticacao';
 import { Cartao } from '../ui/Cartao';
 import { Botao } from '../ui/Botao';
 import { Cracha } from '../ui/Cracha';
-import { FONTES, RAIO_BORDA } from '../../core/tema/tokens';
+import { FONTES, RAIO_BORDA, SOBREPOSICAO_MODAL } from '../../core/tema/tokens';
 import { usarCores } from '../../core/tema/usarCores';
 import { useDialogA11y } from '../../core/tema/useDialogA11y';
 
@@ -38,7 +35,7 @@ export const ModalLogin: React.FC<ModalLoginProps> = ({ aberto, aoFechar }) => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: 'rgba(46, 64, 69, 0.6)',
+        backgroundColor: SOBREPOSICAO_MODAL,
         padding: '1rem',
       }}
     >

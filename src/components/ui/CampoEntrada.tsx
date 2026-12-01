@@ -1,5 +1,5 @@
 /**
- * Input estilizado com 8px de raio de borda.
+ * Campo de texto com rótulo, estado de erro e 8px de raio.
  */
 
 import React from 'react';
@@ -62,7 +62,7 @@ export const CampoEntrada: React.FC<CampoEntradaProps> = ({
         {...props}
       />
       {mensagemErro && (
-        <span style={{ fontSize: '0.75rem', color: CORES.erro, fontFamily: "'Inter', sans-serif" }}>
+        <span style={{ fontSize: '0.75rem', color: CORES.erro, fontFamily: FONTES.corpo }}>
           {mensagemErro}
         </span>
       )}
